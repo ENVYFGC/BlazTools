@@ -1,0 +1,33 @@
+# Local game files and extracted scripts
+*.pac
+*.pac.*
+*.bin
+/char_*/
+/ingame-test*/
+/ready_for_game/
+scr_*.txt
+*.check.tmp
+
+# Local builds and backups
+*.zip
+*.backup
+*.bak
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+/build/
+/dist/
+
+# Extracted media
+.blaztools/
+raw/
+png/
+*_files/

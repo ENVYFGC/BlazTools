@@ -1,0 +1,4832 @@
+{
+ "0": {
+  "size": 36,
+  "format": "32s",
+  "name": "startState"
+ },
+ "1": {
+  "size": 4,
+  "format": "",
+  "name": "endState"
+ },
+ "2": {
+  "size": 40,
+  "format": "32si",
+  "name": "Sprite"
+ },
+ "3": {
+  "size": 4,
+  "format": "",
+  "name": "WaitUntilSpriteEnd"
+ },
+ "4": {
+  "size": 12,
+  "format": "ii",
+  "name": "If"
+ },
+ "5": {
+  "size": 4,
+  "format": "",
+  "name": "endIf"
+ },
+ "6": {
+  "size": 8,
+  "format": "i",
+  "name": "Label"
+ },
+ "7": {
+  "size": 8,
+  "format": "i",
+  "name": "GotoLabel"
+ },
+ "8": {
+  "size": 36,
+  "format": "32s",
+  "name": "startSubroutine"
+ },
+ "9": {
+  "size": 4,
+  "format": "",
+  "name": "endSubroutine"
+ },
+ "10": {
+  "size": 36,
+  "format": "32s",
+  "name": "CallSubroutine"
+ },
+ "11": {
+  "size": 8,
+  "format": "i",
+  "name": "SendToLabel"
+ },
+ "12": {
+  "size": 4,
+  "format": "",
+  "name": "ExitState"
+ },
+ "13": {
+  "size": 8,
+  "format": "i",
+  "name": "DeleteObjectByID"
+ },
+ "14": {
+  "size": 4,
+  "format": "",
+  "name": "EndObject"
+ },
+ "15": {
+  "size": 8,
+  "format": "i",
+  "name": "upon"
+ },
+ "16": {
+  "size": 4,
+  "format": "",
+  "name": "endUpon"
+ },
+ "17": {
+  "size": 8,
+  "format": "i",
+  "name": "ClearUpon"
+ },
+ "18": {
+  "size": 16,
+  "format": "3i",
+  "name": "GotoLabelIf"
+ },
+ "19": {
+  "size": 16,
+  "format": "3i",
+  "name": "GotoLabelIfNot"
+ },
+ "20": {
+  "size": 16,
+  "format": "3i",
+  "name": "ReplaceSpriteIf"
+ },
+ "21": {
+  "size": 36,
+  "format": "32s",
+  "name": "enterState"
+ },
+ "22": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "EnterStateIfNotInState"
+ },
+ "23": {
+  "size": 68,
+  "name": "EnterState2IfInState1",
+  "format": "32s32s"
+ },
+ "24": {
+  "size": 40,
+  "name": "EnterStateWithPriority",
+  "format": "32si"
+ },
+ "25": {
+  "size": 40,
+  "name": "EnterStateIfNotInStateWithPriority",
+  "format": "32si"
+ },
+ "28": {
+  "size": 40,
+  "format": "i32s",
+  "name": "IfUponThenEnterState"
+ },
+ "29": {
+  "size": 12,
+  "format": "ii",
+  "name": "IfUponThenGotoLabel"
+ },
+ "30": {
+  "size": 12,
+  "format": "ii",
+  "name": "UponArgument1"
+ },
+ "31": {
+  "size": 12,
+  "format": "ii",
+  "name": "UponArgument2"
+ },
+ "32": {
+  "size": 20,
+  "name": "CallPublicFunction",
+  "format": "16s"
+ },
+ "35": {
+  "size": 4,
+  "format": "",
+  "name": "EndControlObject"
+ },
+ "36": {
+  "size": 8,
+  "format": "i",
+  "name": "ControlObject"
+ },
+ "38": {
+  "size": 12,
+  "format": "ii",
+  "name": "RegisterObject"
+ },
+ "39": {
+  "size": 16,
+  "format": "3i",
+  "name": "OperateOneOperand"
+ },
+ "40": {
+  "size": 24,
+  "format": "5i",
+  "name": "OperateTwoOperands"
+ },
+ "41": {
+  "size": 20,
+  "format": "4i",
+  "name": "StoreValue"
+ },
+ "42": {
+  "size": 20,
+  "format": "16s",
+  "name": "CharacterIDCheck"
+ },
+ "43": {
+  "size": 8,
+  "format": "i",
+  "hex": true,
+  "name": "CheckInput"
+ },
+ "44": {
+  "size": 8,
+  "format": "i",
+  "name": "CheckCondition",
+  "hex": true
+ },
+ "45": {
+  "size": 20,
+  "name": "MultiplyBy",
+  "format": "4i"
+ },
+ "46": {
+  "size": 8,
+  "format": "i",
+  "name": "CheckObjectPresence"
+ },
+ "47": {
+  "size": 32,
+  "name": "OperandAandBtoC",
+  "format": "7i"
+ },
+ "48": {
+  "size": 28,
+  "name": "OperandCopy",
+  "format": "6i"
+ },
+ "49": {
+  "size": 24,
+  "format": "5i",
+  "name": "OperandAandBtoA"
+ },
+ "50": {
+  "size": 8,
+  "format": "i",
+  "name": "CheckAttackButton"
+ },
+ "51": {
+  "size": 8,
+  "format": "i",
+  "name": "EndSprite"
+ },
+ "52": {
+  "size": 8,
+  "format": "i",
+  "name": "ObjectPriority"
+ },
+ "53": {
+  "size": 8,
+  "format": "i",
+  "name": "DestroyOnStageEdge"
+ },
+ "54": {
+  "size": 12,
+  "format": "ii",
+  "name": "ifNot"
+ },
+ "55": {
+  "size": 4,
+  "format": "",
+  "name": "endIfNot"
+ },
+ "56": {
+  "size": 4,
+  "format": "",
+  "name": "Else"
+ },
+ "57": {
+  "size": 4,
+  "format": "",
+  "name": "endElse"
+ },
+ "58": {
+  "size": 44,
+  "format": "32sii",
+  "name": "TrainingModeSLOT"
+ },
+ "59": {
+  "size": 20,
+  "name": "ObjectDistanceCheckByRefPoint",
+  "format": "iiii"
+ },
+ "60": {
+  "size": 20,
+  "format": "16s",
+  "name": "CharacterIDCheckNoUnlimited"
+ },
+ "61": {
+  "size": 52,
+  "format": "12i",
+  "name": "RNGFunction"
+ },
+ "62": {
+  "size": 28
+ },
+ "1000": {
+  "size": 8,
+  "format": "i",
+  "name": "SetPosXRelative"
+ },
+ "1001": {
+  "size": 8,
+  "format": "i",
+  "name": "SetPosXAbsolute"
+ },
+ "1002": {
+  "size": 8,
+  "format": "i",
+  "name": "AddPosXRelative"
+ },
+ "1003": {
+  "size": 8,
+  "format": "i",
+  "name": "AddPosXAbsolute"
+ },
+ "1004": {
+  "size": 4,
+  "format": "",
+  "name": "PushPosX"
+ },
+ "1005": {
+  "size": 4,
+  "format": "",
+  "name": "PopPosX"
+ },
+ "1006": {
+  "size": 8,
+  "format": "i",
+  "name": "SetPosY"
+ },
+ "1007": {
+  "size": 8,
+  "format": "i",
+  "name": "AddPosY"
+ },
+ "1008": {
+  "size": 4,
+  "format": "",
+  "name": "PushPosY"
+ },
+ "1009": {
+  "size": 4,
+  "format": "",
+  "name": "PopPosY"
+ },
+ "1010": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddPosXRelative"
+ },
+ "1011": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddPosY"
+ },
+ "1012": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddPosXAbsolute"
+ },
+ "1013": {
+  "size": 8,
+  "format": "i",
+  "name": "SetSpeedXRelative"
+ },
+ "1014": {
+  "size": 8,
+  "format": "i",
+  "name": "SetSpeedXAbsolute"
+ },
+ "1015": {
+  "size": 8,
+  "format": "i",
+  "name": "AddSpeedXRelative"
+ },
+ "1016": {
+  "size": 8,
+  "format": "i",
+  "name": "AddSpeedXAbsolute"
+ },
+ "1017": {
+  "size": 4,
+  "format": "",
+  "name": "PushSpeedX"
+ },
+ "1018": {
+  "size": 4,
+  "format": "",
+  "name": "PopSpeedX"
+ },
+ "1019": {
+  "size": 8,
+  "format": "i",
+  "name": "SpeedXPercentage"
+ },
+ "1020": {
+  "size": 8,
+  "format": "i",
+  "name": "SetSpeedY"
+ },
+ "1021": {
+  "size": 8,
+  "format": "i",
+  "name": "AddSpeedY"
+ },
+ "1022": {
+  "size": 4,
+  "format": "",
+  "name": "PushSpeedY"
+ },
+ "1023": {
+  "size": 4,
+  "format": "",
+  "name": "PopSpeedY"
+ },
+ "1024": {
+  "size": 8,
+  "format": "i",
+  "name": "SpeedYPercentage"
+ },
+ "1025": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddSpeedXRelative"
+ },
+ "1026": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddSpeedY"
+ },
+ "1027": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddSpeedXAbsolute"
+ },
+ "1028": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAccelerationRelative"
+ },
+ "1029": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAccelerationAbsolute"
+ },
+ "1030": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAccelerationRelative"
+ },
+ "1031": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAccelerationAbsolute"
+ },
+ "1032": {
+  "size": 4,
+  "format": "",
+  "name": "PushAcceleration"
+ },
+ "1033": {
+  "size": 4,
+  "format": "",
+  "name": "PopAcceleration"
+ },
+ "1034": {
+  "size": 8,
+  "format": "i",
+  "name": "AccelerationPercentage"
+ },
+ "1035": {
+  "size": 8,
+  "format": "i",
+  "name": "SetGravity"
+ },
+ "1036": {
+  "size": 8,
+  "format": "i",
+  "name": "AddGravity"
+ },
+ "1037": {
+  "size": 4,
+  "format": "",
+  "name": "PushGravity"
+ },
+ "1038": {
+  "size": 4,
+  "format": "",
+  "name": "PopGravity"
+ },
+ "1039": {
+  "size": 8,
+  "format": "i",
+  "name": "GravityPercentage"
+ },
+ "1040": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddAccelerationRelative"
+ },
+ "1041": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddGravity"
+ },
+ "1042": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddAccelerationAbsolute"
+ },
+ "1043": {
+  "size": 4,
+  "format": "",
+  "name": "DefaultToObjectGravity"
+ },
+ "1044": {
+  "size": 4,
+  "format": "",
+  "name": "DefaultGravity"
+ },
+ "1045": {
+  "size": 8,
+  "format": "i",
+  "name": "SetInertia"
+ },
+ "1046": {
+  "size": 8,
+  "format": "i",
+  "name": "SetInertiaOverride"
+ },
+ "1047": {
+  "size": 8,
+  "format": "i",
+  "name": "AddInertia"
+ },
+ "1048": {
+  "size": 8,
+  "format": "i",
+  "name": "AddInertiaOverride"
+ },
+ "1049": {
+  "size": 4,
+  "format": "",
+  "name": "PushInertia"
+ },
+ "1050": {
+  "size": 4,
+  "format": "",
+  "name": "PopInertia"
+ },
+ "1051": {
+  "size": 8,
+  "format": "i",
+  "name": "InertiaPercentage"
+ },
+ "1052": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreInertia"
+ },
+ "1053": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddInertia"
+ },
+ "1054": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddInertiaAbsolute"
+ },
+ "1055": {
+  "size": 4,
+  "format": "",
+  "name": "DefaultToDamageGravity"
+ },
+ "1056": {
+  "size": 8,
+  "format": "i",
+  "name": "SetScaleX"
+ },
+ "1057": {
+  "size": 8,
+  "format": "i",
+  "name": "AddScaleX"
+ },
+ "1058": {
+  "size": 8,
+  "format": "i",
+  "name": "ScaleXPercentage"
+ },
+ "1059": {
+  "size": 8,
+  "format": "i",
+  "name": "SetScaleXPerFrame"
+ },
+ "1060": {
+  "size": 8,
+  "format": "i",
+  "name": "AddScaleXPerFrame"
+ },
+ "1061": {
+  "size": 8,
+  "format": "i",
+  "name": "ScaleXPercentagePerFrame"
+ },
+ "1062": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddScaleX"
+ },
+ "1063": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddScaleXPerFrame"
+ },
+ "1064": {
+  "size": 8,
+  "format": "i",
+  "name": "SetScaleY"
+ },
+ "1065": {
+  "size": 8,
+  "format": "i",
+  "name": "AddScaleY"
+ },
+ "1066": {
+  "size": 8,
+  "format": "i",
+  "name": "ScaleYPercentage"
+ },
+ "1067": {
+  "size": 8,
+  "format": "i",
+  "name": "SetScaleYPerFrame"
+ },
+ "1068": {
+  "size": 8,
+  "format": "i",
+  "name": "AddScaleYPerFrame"
+ },
+ "1069": {
+  "size": 8,
+  "format": "i",
+  "name": "ScaleYPercentagePerFrame"
+ },
+ "1070": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddScaleY"
+ },
+ "1071": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddScaleYPerFrame"
+ },
+ "1072": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAngle"
+ },
+ "1073": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAngle"
+ },
+ "1074": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAnglePerFrame"
+ },
+ "1075": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAnglePerFrame"
+ },
+ "1076": {
+  "size": 8,
+  "format": "i",
+  "name": "AnglePercentagePerFrame"
+ },
+ "1077": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddAngle"
+ },
+ "1078": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddAnglePerFrame"
+ },
+ "1079": {
+  "size": 4,
+  "format": "",
+  "name": "RandomAngle"
+ },
+ "1080": {
+  "size": 8,
+  "format": "i",
+  "name": "SetTransformCenterX"
+ },
+ "1081": {
+  "size": 8,
+  "format": "i",
+  "name": "SetTransformCenterY"
+ },
+ "1082": {
+  "size": 8,
+  "format": "i",
+  "name": "ResetSpeedAfterDuration"
+ },
+ "1083": {
+  "size": 8,
+  "format": "i",
+  "name": "SetBounceRate"
+ },
+ "1084": {
+  "size": 8,
+  "format": "i",
+  "name": "ResetSpeed"
+ },
+ "1085": {
+  "size": 16,
+  "format": "3i",
+  "name": "MoveToCollision"
+ },
+ "1086": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveTo"
+ },
+ "1087": {
+  "size": 12,
+  "format": "ii",
+  "name": "MoveObjectTo"
+ },
+ "1088": {
+  "size": 8,
+  "format": "i",
+  "name": "SetScaleZ"
+ },
+ "1089": {
+  "size": 8,
+  "format": "i",
+  "name": "AddScaleZ"
+ },
+ "1090": {
+  "size": 8,
+  "format": "i",
+  "name": "ScaleZPercentage"
+ },
+ "1091": {
+  "size": 8,
+  "format": "i",
+  "name": "SetScaleZPerFrame"
+ },
+ "1092": {
+  "size": 8,
+  "format": "i",
+  "name": "AddScaleZPerFrame"
+ },
+ "1093": {
+  "size": 8,
+  "format": "i",
+  "name": "ScaleZPercentagePerFrame"
+ },
+ "1094": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddScaleZ"
+ },
+ "1095": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddScaleZPerFrame"
+ },
+ "1096": {
+  "size": 8,
+  "format": "i",
+  "name": "SetScale"
+ },
+ "1097": {
+  "size": 8,
+  "format": "i",
+  "name": "AddScale"
+ },
+ "1098": {
+  "size": 8,
+  "format": "i",
+  "name": "ScalePercentage"
+ },
+ "1099": {
+  "size": 8,
+  "format": "i",
+  "name": "SetScalePerFrame"
+ },
+ "1100": {
+  "size": 8,
+  "format": "i",
+  "name": "AddScalePerFrame"
+ },
+ "1101": {
+  "size": 8,
+  "format": "i",
+  "name": "ScalePercentagePerFrame"
+ },
+ "1102": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddScale"
+ },
+ "1103": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddScalePerFrame"
+ },
+ "1108": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAngleBySpeed"
+ },
+ "1109": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetSpeedByPolarCoordinate"
+ },
+ "1110": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetSpeedByAngle"
+ },
+ "2000": {
+  "size": 4,
+  "format": "",
+  "name": "RefreshHit"
+ },
+ "2001": {
+  "size": 4,
+  "format": "",
+  "name": "EndAttack"
+ },
+ "2002": {
+  "size": 4,
+  "format": "",
+  "name": "NoAttackDuringSprite"
+ },
+ "2003": {
+  "size": 8,
+  "format": "i",
+  "name": "NoAttackDuringAction"
+ },
+ "2004": {
+  "size": 12,
+  "format": "ii",
+  "name": "UseCenterOffset"
+ },
+ "2005": {
+  "size": 4,
+  "format": "",
+  "name": "ReverseDirection"
+ },
+ "2006": {
+  "size": 4,
+  "format": "",
+  "name": "FaceTarget"
+ },
+ "2007": {
+  "size": 4,
+  "format": "",
+  "name": "FaceLeft"
+ },
+ "2008": {
+  "size": 4,
+  "format": "",
+  "name": "FaceRight"
+ },
+ "2009": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_Projectile"
+ },
+ "2010": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_SpecialProjectile"
+ },
+ "2011": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_SuperProjectile"
+ },
+ "2012": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_AstralHeatProjectile"
+ },
+ "2015": {
+  "size": 8,
+  "format": "i",
+  "name": "SetXCollisionFromOrigin"
+ },
+ "2016": {
+  "size": 8,
+  "format": "i",
+  "name": "SetYCollisionFromOrigin"
+ },
+ "2017": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableCollision"
+ },
+ "2018": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetZLine"
+ },
+ "2019": {
+  "size": 8,
+  "format": "i",
+  "name": "SetZVal"
+ },
+ "2020": {
+  "size": 8,
+  "format": "i",
+  "name": "AddZVal"
+ },
+ "2021": {
+  "size": 8,
+  "format": "i",
+  "name": "PreventSelfPush"
+ },
+ "2022": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_ThrowProjectile"
+ },
+ "2034": {
+  "size": 8,
+  "format": "i",
+  "name": "ScreenCollision"
+ },
+ "2035": {
+  "size": 8,
+  "format": "i",
+  "name": "ForceShadowOff"
+ },
+ "2036": {
+  "size": 16,
+  "format": "3i",
+  "name": "DistortionSettings"
+ },
+ "2037": {
+  "size": 8,
+  "format": "i",
+  "name": "SetActionMark"
+ },
+ "2038": {
+  "size": 8,
+  "format": "i",
+  "name": "AddActionMark"
+ },
+ "2039": {
+  "size": 8,
+  "format": "i",
+  "name": "ActionMarkPercentage"
+ },
+ "2040": {
+  "size": 8,
+  "format": "i",
+  "name": "FlagAddActionMark"
+ },
+ "2041": {
+  "size": 8,
+  "format": "i",
+  "name": "FlagDelActionMark"
+ },
+ "2042": {
+  "size": 8,
+  "format": "i",
+  "name": "SetCommonActionMark"
+ },
+ "2043": {
+  "size": 8,
+  "format": "i",
+  "name": "AddCommonActionMark"
+ },
+ "2044": {
+  "size": 8,
+  "format": "i",
+  "name": "CommonActionMarkPercentage"
+ },
+ "2045": {
+  "size": 8,
+  "format": "i",
+  "name": "FlagAddCommonActionMark"
+ },
+ "2046": {
+  "size": 8,
+  "format": "i",
+  "name": "FlagDelCommonActionMark"
+ },
+ "2047": {
+  "size": 8,
+  "format": "i",
+  "name": "ForceFloorReflectOff"
+ },
+ "2048": {
+  "size": 8,
+  "format": "I",
+  "name": "SetFloorReflectColor",
+  "hex": true
+ },
+ "2049": {
+  "size": 8,
+  "format": "i",
+  "name": "CreateDecalOn"
+ },
+ "2052": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableExternalForces"
+ },
+ "2053": {
+  "size": 8,
+  "format": "i",
+  "name": "WallCollisionDetection"
+ },
+ "2054": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreScreenfreeze"
+ },
+ "2055": {
+  "size": 8,
+  "format": "i",
+  "name": "MaxActionTime"
+ },
+ "2056": {
+  "size": 8,
+  "format": "i",
+  "name": "MaxObjectHitInteractions"
+ },
+ "2057": {
+  "size": 8,
+  "format": "i",
+  "name": "AirDashMomentum"
+ },
+ "2058": {
+  "size": 8,
+  "format": "i",
+  "name": "HeatChange"
+ },
+ "2059": {
+  "size": 8,
+  "format": "i",
+  "name": "DefenseChange"
+ },
+ "2060": {
+  "size": 8,
+  "name": "Recovery"
+ },
+ "2070": {
+  "size": 20,
+  "name": "TrackObjectToPrivatePoint",
+  "format": "4i"
+ },
+ "2071": {
+  "size": 24,
+  "name": "TrackObjectByDistance",
+  "format": "5i"
+ },
+ "2072": {
+  "size": 24,
+  "name": "TrackObjectBySpeed",
+  "format": "5i"
+ },
+ "3000": {
+  "size": 8,
+  "format": "i",
+  "name": "SetPaletteID"
+ },
+ "3001": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAlpha"
+ },
+ "3002": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAlpha"
+ },
+ "3003": {
+  "size": 8,
+  "format": "i",
+  "name": "AlphaPercentage"
+ },
+ "3004": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAlphaPerFrame"
+ },
+ "3005": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAlphaPerFrame"
+ },
+ "3006": {
+  "size": 8,
+  "format": "i",
+  "name": "AlphaPercentagePerFrame"
+ },
+ "3007": {
+  "size": 8,
+  "format": "i",
+  "name": "SetRed"
+ },
+ "3008": {
+  "size": 8,
+  "format": "i",
+  "name": "AddRed"
+ },
+ "3009": {
+  "size": 8,
+  "format": "i",
+  "name": "RedPercentage"
+ },
+ "3010": {
+  "size": 8,
+  "format": "i",
+  "name": "SetRedPerFrame"
+ },
+ "3011": {
+  "size": 8,
+  "format": "i",
+  "name": "AddRedPerFrame"
+ },
+ "3012": {
+  "size": 8,
+  "format": "i",
+  "name": "RedPercentagePerFrame"
+ },
+ "3013": {
+  "size": 8,
+  "format": "i",
+  "name": "SetGreen"
+ },
+ "3014": {
+  "size": 8,
+  "format": "i",
+  "name": "AddGreen"
+ },
+ "3015": {
+  "size": 8,
+  "format": "i",
+  "name": "GreenPercentage"
+ },
+ "3016": {
+  "size": 8,
+  "format": "i",
+  "name": "SetGreenPerFrame"
+ },
+ "3017": {
+  "size": 8,
+  "format": "i",
+  "name": "AddGreenPerFrame"
+ },
+ "3018": {
+  "size": 8,
+  "format": "i",
+  "name": "GreenPercentagePerFrame"
+ },
+ "3019": {
+  "size": 8,
+  "format": "i",
+  "name": "SetBlue"
+ },
+ "3020": {
+  "size": 8,
+  "format": "i",
+  "name": "AddBlue"
+ },
+ "3021": {
+  "size": 8,
+  "format": "i",
+  "name": "BluePercentage"
+ },
+ "3022": {
+  "size": 8,
+  "format": "i",
+  "name": "SetBluePerFrame"
+ },
+ "3023": {
+  "size": 8,
+  "format": "i",
+  "name": "AddBluePerFrame"
+ },
+ "3024": {
+  "size": 8,
+  "format": "i",
+  "name": "BluePercentagePerFrame"
+ },
+ "3025": {
+  "size": 12,
+  "format": "Ii",
+  "name": "SetDestinationColor",
+  "hex": [
+   0
+  ]
+ },
+ "3026": {
+  "size": 8,
+  "format": "I",
+  "name": "SetColor",
+  "hex": true
+ },
+ "3027": {
+  "size": 8,
+  "format": "I",
+  "name": "AddColor",
+  "hex": true
+ },
+ "3028": {
+  "size": 12,
+  "format": "ii",
+  "name": "ScreenShake"
+ },
+ "3029": {
+  "size": 8,
+  "format": "i",
+  "name": "Afterimage"
+ },
+ "3030": {
+  "size": 8,
+  "format": "i",
+  "name": "AfterimageType"
+ },
+ "3031": {
+  "size": 4,
+  "format": "",
+  "name": "BlendMode_Off"
+ },
+ "3032": {
+  "size": 4,
+  "format": "",
+  "name": "BlendMode_Normal"
+ },
+ "3033": {
+  "size": 4,
+  "format": "",
+  "name": "BlendMode_Add"
+ },
+ "3034": {
+  "size": 4,
+  "format": "",
+  "name": "BlendMode_HalfAdd"
+ },
+ "3035": {
+  "size": 4,
+  "format": "",
+  "name": "BlendMode_Sub"
+ },
+ "3038": {
+  "size": 8,
+  "format": "i",
+  "name": "Hide2DObjects"
+ },
+ "3040": {
+  "size": 8,
+  "format": "i",
+  "name": "PaletteEffType"
+ },
+ "3041": {
+  "size": 8,
+  "format": "i",
+  "name": "PaletteParam0"
+ },
+ "3042": {
+  "size": 8,
+  "format": "i",
+  "name": "PaletteParam1"
+ },
+ "3043": {
+  "size": 8,
+  "format": "i",
+  "name": "PaletteParam2"
+ },
+ "3044": {
+  "size": 8,
+  "format": "i",
+  "name": "PaletteParam3"
+ },
+ "3045": {
+  "size": 8,
+  "format": "i",
+  "name": "EffFadeParam0"
+ },
+ "3046": {
+  "size": 8,
+  "format": "i",
+  "name": "EffFadeParam1"
+ },
+ "3047": {
+  "size": 8,
+  "format": "i",
+  "name": "EffFadeParam2"
+ },
+ "3048": {
+  "size": 8,
+  "format": "i",
+  "name": "EffFadeParam3"
+ },
+ "3053": {
+  "size": 8,
+  "format": "i",
+  "name": "UseCustomPalette"
+ },
+ "3054": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetCustomPaletteAlpha"
+ },
+ "3055": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetBasePaletteAlpha"
+ },
+ "3056": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetBasePaletteColor"
+ },
+ "3057": {
+  "size": 8,
+  "format": "i",
+  "name": "DistortionTexture"
+ },
+ "3058": {
+  "size": 8,
+  "format": "i",
+  "name": "SetDistortionTextureLevel"
+ },
+ "3059": {
+  "size": 8,
+  "format": "i",
+  "name": "SetDistortionTextureLevelSpeed"
+ },
+ "3060": {
+  "size": 40,
+  "name": "SetCompositeImage",
+  "format": "i32s"
+ },
+ "3061": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetCompositeBlendMode"
+ },
+ "3062": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetCompositePosX"
+ },
+ "3063": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetCompositePosY"
+ },
+ "3064": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetCompositeSpeedX"
+ },
+ "3065": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetCompositeSpeedY"
+ },
+ "3066": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetCompositeScaleX"
+ },
+ "3067": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetCompositeScaleY"
+ },
+ "3068": {
+  "size": 24,
+  "name": "SetCompositeColor",
+  "format": "5i"
+ },
+ "3069": {
+  "size": 8,
+  "format": "i",
+  "name": "AfterimageBlendMode"
+ },
+ "3070": {
+  "size": 8,
+  "format": "i",
+  "name": "AfterimageInterval"
+ },
+ "3071": {
+  "size": 8,
+  "format": "i",
+  "name": "AfterimageMaxAmount"
+ },
+ "3072": {
+  "size": 20,
+  "name": "AfterimageFirstColor",
+  "format": "4i"
+ },
+ "3073": {
+  "size": 20,
+  "name": "AfterimageLastColor",
+  "format": "4i"
+ },
+ "3074": {
+  "size": 20,
+  "name": "AfterimageFirstAddColor",
+  "format": "4i"
+ },
+ "3075": {
+  "size": 20,
+  "name": "AfterimageLastAddColor",
+  "format": "4i"
+ },
+ "3076": {
+  "size": 8,
+  "format": "i",
+  "name": "AfterimageFirstScale"
+ },
+ "3077": {
+  "size": 8,
+  "format": "i",
+  "name": "AfterimageLastScale"
+ },
+ "3078": {
+  "size": 8,
+  "format": "i",
+  "name": "AfterimagePulse"
+ },
+ "4000": {
+  "size": 40,
+  "format": "32si",
+  "name": "CreateObject"
+ },
+ "4001": {
+  "size": 40,
+  "format": "32si",
+  "name": "CreateParticle"
+ },
+ "4002": {
+  "size": 36,
+  "format": "32s",
+  "name": "LinkParticle"
+ },
+ "4003": {
+  "size": 68,
+  "name": "LinkModel",
+  "format": "32s32s"
+ },
+ "4004": {
+  "size": 40,
+  "name": "CreateCommonObject",
+  "format": "32si"
+ },
+ "4006": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkObjectAngle"
+ },
+ "4007": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkObjectPosition"
+ },
+ "4008": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkObjectDirection"
+ },
+ "4009": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkObjectTimestop"
+ },
+ "4010": {
+  "size": 8,
+  "format": "i",
+  "name": "RemoveOnLinkObjectStateChange"
+ },
+ "4011": {
+  "size": 8,
+  "format": "i",
+  "name": "RemoveIfLinkObjectHit"
+ },
+ "4012": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkObjectPositionCenter"
+ },
+ "4013": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkObjectScale"
+ },
+ "4014": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "LinkFloorDecal"
+ },
+ "4015": {
+  "size": 4,
+  "format": "",
+  "name": "DisableLinkModelPerspective"
+ },
+ "4016": {
+  "size": 40,
+  "name": "LinkCommonPolyline",
+  "format": "32si"
+ },
+ "4017": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddSpeedInSphere"
+ },
+ "4018": {
+  "size": 52,
+  "name": "CreateDecal",
+  "format": "i32s3i"
+ },
+ "4019": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkObjectZ"
+ },
+ "4020": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkObjectCollision"
+ },
+ "4021": {
+  "size": 40,
+  "name": "LinkPolyline",
+  "format": "32si"
+ },
+ "4045": {
+  "size": 40,
+  "name": "CreateArgumentedParticle",
+  "format": "32si"
+ },
+ "4046": {
+  "size": 16,
+  "format": "12B",
+  "name": "ParticleColor"
+ },
+ "4047": {
+  "size": 16,
+  "format": "3i",
+  "name": "ParticleColorFromPalette"
+ },
+ "4048": {
+  "size": 8,
+  "format": "i",
+  "name": "ParticleAngle"
+ },
+ "4049": {
+  "size": 8,
+  "format": "i",
+  "name": "ParticleScale"
+ },
+ "4050": {
+  "size": 8,
+  "format": "i",
+  "name": "ParticlePaletteIndex"
+ },
+ "4051": {
+  "size": 8,
+  "format": "i",
+  "name": "ParticleDirection"
+ },
+ "4052": {
+  "size": 4,
+  "format": "",
+  "name": "ParticleRandomAngle"
+ },
+ "4053": {
+  "size": 12,
+  "format": "ii",
+  "name": "ParticleRandomAngleMinMax"
+ },
+ "4054": {
+  "size": 8,
+  "format": "i",
+  "name": "ParticleLayer"
+ },
+ "4055": {
+  "size": 8,
+  "format": "i"
+ },
+ "4061": {
+  "size": 8,
+  "format": "i",
+  "name": "PaletteIndex"
+ },
+ "5000": {
+  "size": 12,
+  "format": "ii",
+  "name": "EnemyThrowAnimation"
+ },
+ "5001": {
+  "size": 24,
+  "name": "EnemyThrowPosition",
+  "format": "5i"
+ },
+ "5003": {
+  "size": 8,
+  "format": "i",
+  "name": "ThrowLock"
+ },
+ "5004": {
+  "size": 4,
+  "format": "",
+  "name": "DisableThrowPositionLink"
+ },
+ "5005": {
+  "size": 8,
+  "format": "i",
+  "name": "ThrowHideEnemy"
+ },
+ "6001": {
+  "size": 8,
+  "format": "i",
+  "name": "ScreenPosition"
+ },
+ "7000": {
+  "size": 36,
+  "format": "32s",
+  "name": "CommonSE"
+ },
+ "7001": {
+  "size": 20,
+  "format": "16s",
+  "name": "Voiceline"
+ },
+ "7002": {
+  "size": 36,
+  "format": "32s",
+  "name": "NarrationSE"
+ },
+ "7003": {
+  "size": 36,
+  "format": "32s",
+  "name": "CharacterSE"
+ },
+ "7004": {
+  "size": 20,
+  "format": "16s",
+  "name": "VoicelineNoRepeat"
+ },
+ "7006": {
+  "size": 84,
+  "format": "16si16si16si16si",
+  "name": "RandomVoiceline"
+ },
+ "7007": {
+  "size": 84,
+  "name": "RandomVoicelineNoRepeat",
+  "format": "16si16si16si16si"
+ },
+ "7008": {
+  "size": 12,
+  "format": "ii",
+  "name": "DamageVoiceline"
+ },
+ "7009": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackVoiceline"
+ },
+ "7010": {
+  "size": 24,
+  "format": "i16s",
+  "name": "SetCommonVoicelines"
+ },
+ "7011": {
+  "size": 8,
+  "format": "i",
+  "name": "CommonVoiceline"
+ },
+ "7012": {
+  "size": 8,
+  "format": "i",
+  "name": "CommonVoicelineNoRepeat"
+ },
+ "7013": {
+  "size": 12,
+  "format": "ii",
+  "name": "CommonDamageVoiceline"
+ },
+ "7014": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "LoopingSE"
+ },
+ "7015": {
+  "size": 4,
+  "format": "",
+  "name": "EndLoopingSE"
+ },
+ "8000": {
+  "size": 16,
+  "format": "3i",
+  "name": "LandingEffect"
+ },
+ "8001": {
+  "size": 12,
+  "format": "ii",
+  "name": "JumpEffect"
+ },
+ "8002": {
+  "size": 4,
+  "format": "",
+  "name": "JumpSound"
+ },
+ "8003": {
+  "size": 16,
+  "format": "3i",
+  "name": "KnockdownEffect"
+ },
+ "8004": {
+  "size": 16,
+  "format": "3i",
+  "name": "GroundbounceEffect"
+ },
+ "8005": {
+  "size": 16,
+  "format": "3i",
+  "name": "RecoveryEffect"
+ },
+ "8006": {
+  "size": 16,
+  "format": "3i",
+  "name": "DashEffect"
+ },
+ "8007": {
+  "size": 16,
+  "format": "3i",
+  "name": "PreDashEffect"
+ },
+ "8008": {
+  "size": 16,
+  "format": "3i",
+  "name": "WallbounceEffect"
+ },
+ "8009": {
+  "size": 8,
+  "format": "i",
+  "name": "AirDashEffect"
+ },
+ "8010": {
+  "size": 16,
+  "format": "3i",
+  "name": "EndDashEffect"
+ },
+ "8011": {
+  "size": 16,
+  "format": "3i",
+  "name": "WalkEffect"
+ },
+ "9000": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAttackParameters"
+ },
+ "9001": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackType"
+ },
+ "9002": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackLevel"
+ },
+ "9003": {
+  "size": 8,
+  "format": "i",
+  "name": "Damage"
+ },
+ "9004": {
+  "size": 4,
+  "format": "",
+  "name": "ResetDamage"
+ },
+ "9007": {
+  "size": 24,
+  "name": "SubVoiceline",
+  "format": "i16s"
+ },
+ "9008": {
+  "size": 24,
+  "name": "SubVoicelineNoRepeat",
+  "format": "i16s"
+ },
+ "9009": {
+  "size": 88,
+  "name": "RandomSubVoiceline",
+  "format": "i16si16si16si16si"
+ },
+ "9010": {
+  "size": 88,
+  "name": "RandomSubVoicelineNoRepeat",
+  "format": "i16si16si16si16si"
+ },
+ "9011": {
+  "size": 44,
+  "name": "OrderedVoiceline",
+  "format": "i16si16s"
+ },
+ "9012": {
+  "size": 32,
+  "name": "SetCommonSubVoiceline",
+  "format": "ii16si"
+ },
+ "9015": {
+  "size": 8,
+  "format": "i",
+  "name": "PunchHitspark"
+ },
+ "9016": {
+  "size": 8,
+  "format": "i",
+  "name": "SlashHitspark"
+ },
+ "9017": {
+  "size": 8,
+  "format": "i",
+  "name": "FireHitspark"
+ },
+ "9018": {
+  "size": 8,
+  "format": "i",
+  "name": "ElectricHitspark"
+ },
+ "9019": {
+  "size": 8,
+  "format": "i",
+  "name": "FreezeHitspark"
+ },
+ "9020": {
+  "size": 8,
+  "format": "i",
+  "name": "StrongHitspark"
+ },
+ "9070": {
+  "size": 8,
+  "format": "i",
+  "name": "AirPushbackX"
+ },
+ "9071": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAirPushbackX"
+ },
+ "9072": {
+  "size": 8,
+  "format": "i",
+  "name": "CHAirPushbackX"
+ },
+ "9073": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHAirPushbackX"
+ },
+ "9082": {
+  "size": 8,
+  "format": "i",
+  "name": "AirPushbackY"
+ },
+ "9083": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAirPushbackY"
+ },
+ "9084": {
+  "size": 8,
+  "format": "i",
+  "name": "CHAirPushbackY"
+ },
+ "9085": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHAirPushbackY"
+ },
+ "9094": {
+  "size": 8,
+  "format": "i",
+  "name": "GravityOnHit"
+ },
+ "9095": {
+  "size": 4,
+  "format": "",
+  "name": "ResetGravityOnHit"
+ },
+ "9096": {
+  "size": 8,
+  "format": "i",
+  "name": "CHGravityOnHit"
+ },
+ "9097": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHGravityOnHit"
+ },
+ "9106": {
+  "size": 8,
+  "format": "i",
+  "name": "WallbounceStrength"
+ },
+ "9107": {
+  "size": 4,
+  "format": "",
+  "name": "ResetWallbounceStrength"
+ },
+ "9108": {
+  "size": 8,
+  "format": "i",
+  "name": "CHWallbounceStrength"
+ },
+ "9109": {
+  "size": 4,
+  "format": "",
+  "name": "CHResetWallbounceStrength"
+ },
+ "9118": {
+  "size": 8,
+  "format": "i",
+  "name": "GroundbounceStrength"
+ },
+ "9119": {
+  "size": 4,
+  "format": "",
+  "name": "ResetGroundbounceStrength"
+ },
+ "9120": {
+  "size": 8,
+  "format": "i",
+  "name": "CHGroundbounceStrength"
+ },
+ "9121": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHGroundbounceStrength"
+ },
+ "9130": {
+  "size": 8,
+  "format": "i",
+  "name": "Stagger"
+ },
+ "9131": {
+  "size": 4,
+  "format": "",
+  "name": "ResetStagger"
+ },
+ "9132": {
+  "size": 8,
+  "format": "i",
+  "name": "CHStagger"
+ },
+ "9133": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHStagger"
+ },
+ "9142": {
+  "size": 8,
+  "format": "i",
+  "name": "Crumple"
+ },
+ "9143": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCrumple"
+ },
+ "9144": {
+  "size": 8,
+  "format": "i",
+  "name": "CHCrumple"
+ },
+ "9145": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHCrumple"
+ },
+ "9154": {
+  "size": 8,
+  "format": "i",
+  "name": "Hitstun"
+ },
+ "9155": {
+  "size": 4,
+  "format": "",
+  "name": "ResetHitstun"
+ },
+ "9156": {
+  "size": 8,
+  "format": "i",
+  "name": "CHHitstun"
+ },
+ "9157": {
+  "size": 4,
+  "format": "",
+  "name": "CHHitstunReset"
+ },
+ "9166": {
+  "size": 8,
+  "format": "i",
+  "name": "AirUntechableTime"
+ },
+ "9167": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAirUntechableTime"
+ },
+ "9168": {
+  "size": 8,
+  "format": "i",
+  "name": "CHAirUntechableTime"
+ },
+ "9169": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHAirUntechableTime"
+ },
+ "9178": {
+  "size": 8,
+  "format": "i",
+  "name": "Wallbounce"
+ },
+ "9179": {
+  "size": 4,
+  "format": "",
+  "name": "ResetWallbounce"
+ },
+ "9180": {
+  "size": 8,
+  "format": "i",
+  "name": "CHWallbounce"
+ },
+ "9181": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHWallbounce"
+ },
+ "9190": {
+  "size": 8,
+  "format": "i",
+  "name": "Groundbounce"
+ },
+ "9191": {
+  "size": 4,
+  "format": "",
+  "name": "ResetGroundbounce"
+ },
+ "9192": {
+  "size": 8,
+  "format": "i",
+  "name": "CHGroundbounce"
+ },
+ "9193": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHGroundbounce"
+ },
+ "9202": {
+  "size": 8,
+  "format": "i",
+  "name": "Floorslide"
+ },
+ "9203": {
+  "size": 4,
+  "format": "",
+  "name": "ResetFloorslide"
+ },
+ "9204": {
+  "size": 8,
+  "format": "i",
+  "name": "CHFloorslide"
+ },
+ "9205": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHFloorslide"
+ },
+ "9214": {
+  "size": 8,
+  "format": "i",
+  "name": "Pushback"
+ },
+ "9215": {
+  "size": 4,
+  "format": "",
+  "name": "ResetPushback"
+ },
+ "9216": {
+  "size": 8,
+  "format": "i",
+  "name": "CHPushback"
+ },
+ "9217": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHPushback"
+ },
+ "9238": {
+  "size": 8,
+  "format": "i",
+  "name": "ComboCorrectionPoint"
+ },
+ "9239": {
+  "size": 4,
+  "format": "",
+  "name": "ResetComboCorrectionPoint"
+ },
+ "9240": {
+  "size": 8,
+  "format": "i",
+  "name": "CHComboCorrectionPoint"
+ },
+ "9241": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHComboCorrectionPoint"
+ },
+ "9250": {
+  "size": 8,
+  "format": "i",
+  "name": "FreezeLimit"
+ },
+ "9251": {
+  "size": 4,
+  "format": "",
+  "name": "ResetFreezeLimit"
+ },
+ "9252": {
+  "size": 8,
+  "format": "i",
+  "name": "CHFreezeLimit"
+ },
+ "9253": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHFreezeLimit"
+ },
+ "9262": {
+  "size": 8,
+  "format": "i",
+  "name": "FreezeTime"
+ },
+ "9263": {
+  "size": 4,
+  "format": "",
+  "name": "ResetFreezeTime"
+ },
+ "9264": {
+  "size": 8,
+  "format": "i",
+  "name": "CHFreezeTime"
+ },
+ "9265": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHFreezeTime"
+ },
+ "9274": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackP1"
+ },
+ "9275": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAttackP1"
+ },
+ "9276": {
+  "size": 8,
+  "format": "i",
+  "name": "CHAttackP1"
+ },
+ "9277": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHAttackP1"
+ },
+ "9286": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackP2"
+ },
+ "9287": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAttackP2"
+ },
+ "9288": {
+  "size": 8,
+  "format": "i",
+  "name": "CHAttackP2"
+ },
+ "9289": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHAttackP2"
+ },
+ "9310": {
+  "size": 8,
+  "format": "i",
+  "name": "HardKnockdown"
+ },
+ "9311": {
+  "size": 4,
+  "format": "",
+  "name": "ResetHardKnockdown"
+ },
+ "9312": {
+  "size": 8,
+  "format": "i",
+  "name": "CHHardKnockdown"
+ },
+ "9313": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHHardKnockdown"
+ },
+ "9322": {
+  "size": 8,
+  "format": "i",
+  "name": "GroundedHitReaction"
+ },
+ "9323": {
+  "size": 4,
+  "format": "",
+  "name": "ResetGroundedHitReaction"
+ },
+ "9324": {
+  "size": 8,
+  "format": "i",
+  "name": "CHGroundedHitReaction"
+ },
+ "9325": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHGroundedHitReaction"
+ },
+ "9334": {
+  "size": 8,
+  "format": "i",
+  "name": "AirHitReaction"
+ },
+ "9335": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAirHitReaction"
+ },
+ "9336": {
+  "size": 8,
+  "format": "i",
+  "name": "CHAirHitReaction"
+ },
+ "9337": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHAirHitReaction"
+ },
+ "9346": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableMidscreenWallbounce"
+ },
+ "9347": {
+  "size": 4,
+  "format": "",
+  "name": "ResetDisableMidscreenWallbounce"
+ },
+ "9348": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableCHMidscreenWallbounce"
+ },
+ "9349": {
+  "size": 4,
+  "format": "",
+  "name": "ResetDisableCHMidscreenWallbounce"
+ },
+ "9358": {
+  "size": 8,
+  "format": "i",
+  "name": "HitstunAfterWallbounce"
+ },
+ "9359": {
+  "size": 4,
+  "format": "",
+  "name": "ResetHitstunAfterWallbounce"
+ },
+ "9360": {
+  "size": 8,
+  "format": "i",
+  "name": "CHHitstunAfterWallbounce"
+ },
+ "9361": {
+  "size": 4,
+  "format": "",
+  "name": "ResetCHHitstunAfterWallbounce"
+ },
+ "10000": {
+  "size": 8,
+  "format": "i",
+  "name": "DamageMultiplier"
+ },
+ "10001": {
+  "size": 8,
+  "format": "i",
+  "name": "CopyAttackValuesFromObject"
+ },
+ "11000": {
+  "size": 8,
+  "format": "i",
+  "name": "Hitstop"
+ },
+ "11001": {
+  "size": 16,
+  "format": "3i",
+  "name": "EnemyHitstopAddition"
+ },
+ "11002": {
+  "size": 8,
+  "format": "i",
+  "name": "ThrowTechWindow"
+ },
+ "11023": {
+  "size": 8,
+  "format": "i",
+  "name": "HitAnywhere"
+ },
+ "11024": {
+  "size": 8,
+  "format": "i",
+  "name": "ThrowAttack"
+ },
+ "11025": {
+  "size": 8,
+  "format": "i",
+  "name": "DoNotHitDownEnemy"
+ },
+ "11026": {
+  "size": 8,
+  "format": "i",
+  "name": "BurstAttribute"
+ },
+ "11028": {
+  "size": 8,
+  "format": "i",
+  "name": "Blockstun"
+ },
+ "11029": {
+  "size": 8,
+  "format": "i",
+  "name": "AirBlockstun"
+ },
+ "11030": {
+  "size": 8,
+  "format": "i",
+  "name": "GuardCrushTime"
+ },
+ "11031": {
+  "size": 8,
+  "format": "i",
+  "name": "ChipPercentage"
+ },
+ "11032": {
+  "size": 20,
+  "name": "AttackRange",
+  "format": "4i"
+ },
+ "11033": {
+  "size": 8,
+  "format": "i",
+  "name": "ProjectileLevel"
+ },
+ "11034": {
+  "size": 8,
+  "format": "i",
+  "name": "StrikeProjectileLevel"
+ },
+ "11035": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackLowAtrributeLevel"
+ },
+ "11036": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackHighAttributeLevel"
+ },
+ "11037": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackAirAttributeLevel"
+ },
+ "11038": {
+  "size": 8,
+  "format": "i",
+  "name": "LowGuardBreak"
+ },
+ "11039": {
+  "size": 8,
+  "format": "i",
+  "name": "HighGuardBreak"
+ },
+ "11040": {
+  "size": 8,
+  "format": "i",
+  "name": "AirGuardBreak"
+ },
+ "11042": {
+  "size": 8,
+  "format": "i",
+  "name": "CounterHitType"
+ },
+ "11043": {
+  "size": 8,
+  "format": "i",
+  "name": "HeatGainMultiplierDuringState"
+ },
+ "11044": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackIgnoresBurst"
+ },
+ "11045": {
+  "size": 8,
+  "format": "i",
+  "name": "OnlyHitGround"
+ },
+ "11046": {
+  "size": 8,
+  "format": "i",
+  "name": "OnlyHitAir"
+ },
+ "11047": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "EnterStateIfThrow"
+ },
+ "11048": {
+  "size": 8,
+  "format": "i",
+  "name": "LifestealOld"
+ },
+ "11049": {
+  "size": 8,
+  "format": "i",
+  "name": "ChipLifestealOld"
+ },
+ "11050": {
+  "size": 40,
+  "name": "DamageEffect",
+  "format": "i32s"
+ },
+ "11051": {
+  "size": 40,
+  "name": "GuardEffect",
+  "format": "i32s"
+ },
+ "11052": {
+  "size": 8,
+  "format": "i",
+  "name": "BarrierDamageRate"
+ },
+ "11053": {
+  "size": 8,
+  "format": "i",
+  "name": "AddMagnetism"
+ },
+ "11054": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackDistanceCheck"
+ },
+ "11055": {
+  "size": 8,
+  "format": "i",
+  "name": "ReduceHitEffects"
+ },
+ "11056": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackFrontDirection"
+ },
+ "11057": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackHitspark"
+ },
+ "11058": {
+  "size": 20
+ },
+ "11059": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveAttributeLevel"
+ },
+ "11060": {
+  "size": 8,
+  "format": "i",
+  "name": "LibraAmountOnBlock"
+ },
+ "11061": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreCrouchers"
+ },
+ "11062": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableEnemyExternalForcesOnHit"
+ },
+ "11063": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnorePreblock"
+ },
+ "11064": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackKillType"
+ },
+ "11065": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableAirHardKnockdown"
+ },
+ "11066": {
+  "size": 8,
+  "format": "i",
+  "name": "OnlyHitPlayer"
+ },
+ "11067": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableEnemyPushbackOnHit"
+ },
+ "11068": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreComboTime"
+ },
+ "11069": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "DamageFromStateOnly"
+ },
+ "11070": {
+  "size": 8,
+  "format": "i",
+  "name": "NonLethalAttackWhiffs"
+ },
+ "11071": {
+  "size": 8,
+  "format": "i",
+  "name": "AttackFinishBG"
+ },
+ "11072": {
+  "size": 16,
+  "format": "3i",
+  "name": "EnemyPositionOnHit"
+ },
+ "11073": {
+  "size": 8,
+  "format": "i",
+  "name": "KeepGravityAfterGroundbounce"
+ },
+ "11074": {
+  "size": 32,
+  "name": "ExtraHitParameters",
+  "format": "7i"
+ },
+ "11075": {
+  "size": 12,
+  "format": "ii",
+  "name": "Poison"
+ },
+ "11076": {
+  "size": 8,
+  "format": "i",
+  "name": "ThrowRejectType"
+ },
+ "11077": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreComboCorrection"
+ },
+ "11078": {
+  "size": 8,
+  "format": "i",
+  "name": "SingleComboCorrection"
+ },
+ "11079": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreExternalForce"
+ },
+ "11080": {
+  "size": 8,
+  "format": "i",
+  "name": "DoNotPlayEnemyVoiceline"
+ },
+ "11081": {
+  "size": 8,
+  "format": "i",
+  "name": "DollAttackAttribute"
+ },
+ "11082": {
+  "size": 8,
+  "format": "i",
+  "name": "LockOpponentState"
+ },
+ "11083": {
+  "size": 8,
+  "format": "i",
+  "name": "NoHitstunAnimation"
+ },
+ "11084": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreArmor"
+ },
+ "11085": {
+  "size": 8,
+  "format": "i",
+  "name": "NextHitAstralOnly"
+ },
+ "11086": {
+  "size": 8,
+  "format": "i",
+  "name": "NotDownedAttribute"
+ },
+ "11087": {
+  "size": 12,
+  "format": "ii",
+  "name": "GuardCrush"
+ },
+ "11088": {
+  "size": 8,
+  "format": "i",
+  "name": "FatalCounter"
+ },
+ "11089": {
+  "size": 8,
+  "format": "i",
+  "name": "SameMoveProration"
+ },
+ "11090": {
+  "size": 8,
+  "format": "i",
+  "name": "BonusProration"
+ },
+ "11091": {
+  "size": 8,
+  "format": "i",
+  "name": "MinimumDamage"
+ },
+ "11092": {
+  "size": 8,
+  "format": "i",
+  "name": "SingleProration"
+ },
+ "11093": {
+  "size": 8,
+  "format": "i",
+  "name": "AltWallstick"
+ },
+ "11094": {
+  "size": 8,
+  "format": "i",
+  "name": "Restand"
+ },
+ "11095": {
+  "size": 8,
+  "format": "i",
+  "name": "MultihitCounterhit"
+ },
+ "11096": {
+  "size": 12,
+  "format": "ii",
+  "name": "Curse"
+ },
+ "11097": {
+  "size": 12,
+  "format": "ii",
+  "name": "Lifesteal"
+ },
+ "11098": {
+  "size": 12,
+  "format": "ii"
+ },
+ "11099": {
+  "size": 8,
+  "format": "i",
+  "name": "FlipOnHit"
+ },
+ "11100": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreComboRate"
+ },
+ "11101": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableAirTech"
+ },
+ "11102": {
+  "size": 8,
+  "format": "i",
+  "name": "WallbounceOnAllHits"
+ },
+ "11103": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "EnemyState"
+ },
+ "11104": {
+  "size": 8,
+  "format": "i",
+  "name": "EndAttackAfterFirstHit"
+ },
+ "12000": {
+  "size": 8,
+  "format": "i",
+  "name": "WalkFSpeed"
+ },
+ "12001": {
+  "size": 8,
+  "format": "i",
+  "name": "WalkBSpeed"
+ },
+ "12002": {
+  "size": 8,
+  "format": "i",
+  "name": "FDashInitialVelocity"
+ },
+ "12003": {
+  "size": 8,
+  "format": "i",
+  "name": "FDashAccel"
+ },
+ "12004": {
+  "size": 8,
+  "format": "i",
+  "name": "FDashMaxVelocity"
+ },
+ "12005": {
+  "size": 8,
+  "format": "i",
+  "name": "JumpYVelocity"
+ },
+ "12006": {
+  "size": 8,
+  "format": "i",
+  "name": "SuperJumpYVelocity"
+ },
+ "12007": {
+  "size": 8,
+  "format": "i",
+  "name": "ForwardJumpVelocity"
+ },
+ "12008": {
+  "size": 8,
+  "format": "i",
+  "name": "ForwardSuperJumpVelocity"
+ },
+ "12009": {
+  "size": 8,
+  "format": "i",
+  "name": "BackwardJumpVelocity"
+ },
+ "12010": {
+  "size": 8,
+  "format": "i",
+  "name": "BackwardSuperJumpVelocity"
+ },
+ "12011": {
+  "size": 8,
+  "format": "i",
+  "name": "Weight"
+ },
+ "12012": {
+  "size": 8,
+  "format": "i",
+  "name": "DoubleJumpCount"
+ },
+ "12013": {
+  "size": 8,
+  "format": "i",
+  "name": "AirDashCount"
+ },
+ "12014": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableGroundDash"
+ },
+ "12015": {
+  "size": 8,
+  "format": "i",
+  "name": "Health"
+ },
+ "12016": {
+  "size": 12,
+  "format": "ii",
+  "name": "Guts"
+ },
+ "12017": {
+  "size": 8,
+  "format": "i",
+  "name": "ComboRate"
+ },
+ "12018": {
+  "size": 40,
+  "format": "i32s",
+  "name": "HitSprites"
+ },
+ "12019": {
+  "size": 20,
+  "name": "CharacterID",
+  "format": "16s"
+ },
+ "12020": {
+  "size": 4,
+  "format": "",
+  "name": "SyncEntry"
+ },
+ "12021": {
+  "size": 8,
+  "format": "i",
+  "name": "ExtendWidth"
+ },
+ "12022": {
+  "size": 8,
+  "format": "i",
+  "name": "ExtendHeight"
+ },
+ "12023": {
+  "size": 8,
+  "format": "i",
+  "name": "CharacterDamageMultiplier"
+ },
+ "12024": {
+  "size": 8,
+  "format": "i",
+  "name": "FootstepType"
+ },
+ "12025": {
+  "size": 8,
+  "format": "i",
+  "name": "BDashVelocity"
+ },
+ "12026": {
+  "size": 8,
+  "format": "i",
+  "name": "BDashHeight"
+ },
+ "12027": {
+  "size": 8,
+  "format": "i",
+  "name": "BDashGravity"
+ },
+ "12028": {
+  "size": 8,
+  "format": "i",
+  "name": "JumpStartup"
+ },
+ "12029": {
+  "size": 8,
+  "format": "i",
+  "name": "DefaultZLine"
+ },
+ "12030": {
+  "size": 8,
+  "format": "i",
+  "name": "HeatGainFactor"
+ },
+ "12031": {
+  "size": 8,
+  "format": "i",
+  "name": "NegativePenaltyResistance"
+ },
+ "12032": {
+  "size": 28,
+  "name": "LibraLevelTable",
+  "format": "6i"
+ },
+ "12033": {
+  "size": 8,
+  "format": "i",
+  "name": "LibraResistance"
+ },
+ "12034": {
+  "size": 8,
+  "format": "i",
+  "name": "AirFDashDuration"
+ },
+ "12035": {
+  "size": 8,
+  "format": "i",
+  "name": "AirBDashDuration"
+ },
+ "12036": {
+  "size": 8,
+  "format": "i",
+  "name": "AirFDashGravity"
+ },
+ "12037": {
+  "size": 8,
+  "format": "i",
+  "name": "AirBDashGravity"
+ },
+ "12038": {
+  "size": 8,
+  "format": "i",
+  "name": "AirFDashSpeed"
+ },
+ "12039": {
+  "size": 8,
+  "format": "i",
+  "name": "AirBDashSpeed"
+ },
+ "12040": {
+  "size": 8,
+  "format": "i",
+  "name": "AirDashMinimumHeight"
+ },
+ "12041": {
+  "size": 28,
+  "name": "DefaultAttackP2Table",
+  "format": "6i"
+ },
+ "12042": {
+  "size": 8,
+  "format": "i",
+  "name": "ComboCorrectionBeginCount"
+ },
+ "12043": {
+  "size": 8,
+  "format": "i"
+ },
+ "12044": {
+  "size": 8,
+  "format": "i",
+  "name": "GuardPrimers"
+ },
+ "12045": {
+  "size": 68,
+  "format": "16i",
+  "name": "LifestealMultiplier"
+ },
+ "12046": {
+  "size": 8,
+  "format": "i",
+  "name": "ExtendCollision"
+ },
+ "12047": {
+  "size": 8,
+  "format": "i"
+ },
+ "12048": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableFallingAnimation"
+ },
+ "12049": {
+  "size": 8,
+  "format": "i"
+ },
+ "12050": {
+  "size": 8,
+  "format": "i",
+  "name": "DashBuffer"
+ },
+ "13000": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffStandCancel"
+ },
+ "13001": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffCrouchCancel"
+ },
+ "13002": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffFWalkCancel"
+ },
+ "13003": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffFDashCancel"
+ },
+ "13004": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffFCrouchWalkCancel"
+ },
+ "13005": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffBWalkCancel"
+ },
+ "13006": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffBDashCancel"
+ },
+ "13007": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffBCrouchWalkCancel"
+ },
+ "13008": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffJumpCancel"
+ },
+ "13009": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffBarrierCancel"
+ },
+ "13010": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffAirJumpCancel"
+ },
+ "13011": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffFAirDashCancel"
+ },
+ "13012": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffBAirDashCancel"
+ },
+ "13013": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffThrowRejectCancel"
+ },
+ "13014": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffNormalCancel"
+ },
+ "13015": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffSpecialCancel"
+ },
+ "13016": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffStandingTurnCancel"
+ },
+ "13017": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffCrouchingTurnCancel"
+ },
+ "13018": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffDeathCancel"
+ },
+ "13019": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffStandingBlockCancel"
+ },
+ "13021": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffCrouchBlockCancel"
+ },
+ "13022": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffDirectionCheckCancel"
+ },
+ "13024": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffRapidCancel"
+ },
+ "13026": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffBarrierCancel2"
+ },
+ "13027": {
+  "size": 8,
+  "format": "i",
+  "name": "AutomaticThrowReject"
+ },
+ "13028": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableDemo"
+ },
+ "13029": {
+  "size": 8,
+  "format": "i",
+  "name": "EnablePreGuard"
+ },
+ "13030": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableAutoBlock"
+ },
+ "13031": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffOverdriveCancel"
+ },
+ "13032": {
+  "size": 8,
+  "format": "i",
+  "name": "Enable2GetUp"
+ },
+ "13033": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableGroundTech"
+ },
+ "13034": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableAirTech"
+ },
+ "13035": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableStaggerTech"
+ },
+ "13036": {
+  "size": 8,
+  "format": "i",
+  "name": "Enable2UkemiLeap"
+ },
+ "13037": {
+  "size": 8,
+  "format": "i",
+  "name": "Enable2UkemiLeapEx"
+ },
+ "13038": {
+  "size": 8,
+  "format": "i",
+  "name": "EnableAll"
+ },
+ "13039": {
+  "size": 8,
+  "format": "i",
+  "name": "FootstepSE"
+ },
+ "13040": {
+  "size": 68,
+  "name": "ArakuneSpriteOverlay",
+  "format": "32s8I"
+ },
+ "13041": {
+  "size": 12,
+  "format": "ii",
+  "name": "ArakuneInvisibilityEffect"
+ },
+ "13042": {
+  "size": 4,
+  "format": "",
+  "name": "EndArakuneInvisibilityEffect"
+ },
+ "13043": {
+  "size": 8,
+  "format": "i",
+  "name": "SetShadowOffsetY"
+ },
+ "13044": {
+  "size": 8,
+  "format": "i",
+  "name": "ForceBloomMaskOn"
+ },
+ "13054": {
+  "size": 8,
+  "format": "i",
+  "name": "BeginCancelLevel"
+ },
+ "14000": {
+  "size": 4,
+  "format": "",
+  "name": "SkillInit"
+ },
+ "14001": {
+  "size": 40,
+  "format": "32si",
+  "hex": true,
+  "name": "Move_Register"
+ },
+ "14002": {
+  "size": 4,
+  "format": "",
+  "name": "Move_EndRegister"
+ },
+ "14003": {
+  "size": 8,
+  "format": "i",
+  "hex": true,
+  "name": "Move_Condition"
+ },
+ "14004": {
+  "size": 8,
+  "format": "i",
+  "name": "NeutralOnly"
+ },
+ "14005": {
+  "size": 8,
+  "format": "i",
+  "name": "FollowupOnly"
+ },
+ "14006": {
+  "size": 8,
+  "format": "i",
+  "name": "GuardCancelOnly"
+ },
+ "14007": {
+  "size": 8,
+  "format": "i",
+  "name": "FromBeginCancelLevel"
+ },
+ "14008": {
+  "size": 8,
+  "format": "i",
+  "name": "RemoveHitstop"
+ },
+ "14009": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveType"
+ },
+ "14010": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveCommonRegister"
+ },
+ "14011": {
+  "size": 8,
+  "format": "i"
+ },
+ "14012": {
+  "size": 8,
+  "format": "i",
+  "hex": true,
+  "name": "Move_Input"
+ },
+ "14013": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "CallState"
+ },
+ "14014": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveFlag"
+ },
+ "14015": {
+  "size": 28,
+  "format": "6i",
+  "name": "CPUEstimateRange"
+ },
+ "14017": {
+  "size": 20,
+  "name": "CPUEstimateDistanceRate",
+  "format": "4i"
+ },
+ "14018": {
+  "size": 16,
+  "format": "3i",
+  "name": "MoveIndependentInput"
+ },
+ "14019": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "MoveFunctionCall"
+ },
+ "14020": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveDisallowSameSkill"
+ },
+ "14021": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveDirectionRight"
+ },
+ "14022": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveMaxChain"
+ },
+ "14023": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveEnemyHPPercentageRequirement"
+ },
+ "14024": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "MoveConditionFunction"
+ },
+ "14025": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveDirectionFromObject"
+ },
+ "14026": {
+  "size": 8,
+  "format": "i",
+  "name": "SpecialInput"
+ },
+ "14027": {
+  "size": 36,
+  "format": "32s",
+  "name": "SharedGatling"
+ },
+ "14029": {
+  "size": 8,
+  "format": "i"
+ },
+ "14030": {
+  "size": 8,
+  "format": "i",
+  "name": "HitstunCancelOnly"
+ },
+ "14033": {
+  "size": 8,
+  "format": "i"
+ },
+ "14035": {
+  "size": 40,
+  "name": "CSStylishRouting",
+  "format": "32si"
+ },
+ "14043": {
+  "size": 4,
+  "format": ""
+ },
+ "14044": {
+  "size": 44,
+  "name": "CSStylishButtonRegister",
+  "format": "32sii"
+ },
+ "14045": {
+  "size": 12,
+  "format": "ii"
+ },
+ "14046": {
+  "size": 8,
+  "format": "i",
+  "name": "CSStylishSomething"
+ },
+ "14047": {
+  "size": 4,
+  "format": ""
+ },
+ "14067": {
+  "size": 8,
+  "format": "i"
+ },
+ "14068": {
+  "size": 36,
+  "format": "32s",
+  "name": "WhiffCancel"
+ },
+ "14069": {
+  "size": 36,
+  "format": "32s",
+  "name": "HitOrBlockCancel"
+ },
+ "14070": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "CancelBufferStart"
+ },
+ "14071": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "CancelBufferEnd"
+ },
+ "14072": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "CancelEntryStart"
+ },
+ "14073": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "CancelEntryEnd"
+ },
+ "14074": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "ClearCancelBuffer"
+ },
+ "14075": {
+  "size": 8,
+  "format": "i",
+  "name": "ForceRapidCancelTime"
+ },
+ "14076": {
+  "size": 8,
+  "format": "i",
+  "name": "WhiffCancelEnable"
+ },
+ "14077": {
+  "size": 8,
+  "format": "i",
+  "name": "ChainCancel"
+ },
+ "14078": {
+  "size": 8,
+  "format": "i",
+  "name": "HitOrBlockJumpCancel"
+ },
+ "14079": {
+  "size": 8,
+  "format": "i",
+  "name": "HitOrBlockSpecialCancel"
+ },
+ "14080": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "HitCancel"
+ },
+ "14081": {
+  "size": 8,
+  "format": "i",
+  "name": "HitJumpCancel"
+ },
+ "14082": {
+  "size": 8,
+  "format": "i",
+  "name": "HitSpecialCancel"
+ },
+ "14083": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "ClearWhiffCancel"
+ },
+ "14084": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "ClearOnHitOrBlockCancel"
+ },
+ "14085": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "ClearOnHitCancel"
+ },
+ "14086": {
+  "size": 8,
+  "format": "i",
+  "name": "GroundHitOrBlockSpecialCancel"
+ },
+ "14087": {
+  "size": 8,
+  "format": "i",
+  "name": "GroundHitSpecialCancel"
+ },
+ "14089": {
+  "size": 4,
+  "format": "",
+  "name": "ResetEasyInputA"
+ },
+ "14090": {
+  "size": 4,
+  "format": "",
+  "name": "ResetEasyInputB"
+ },
+ "14091": {
+  "size": 4,
+  "format": "",
+  "name": "ResetEasyInputC"
+ },
+ "14092": {
+  "size": 4,
+  "format": "",
+  "name": "ResetEasyInputD"
+ },
+ "14093": {
+  "size": 4,
+  "format": "",
+  "name": "ResetEasyInputE"
+ },
+ "15000": {
+  "size": 8,
+  "format": "i",
+  "name": "CPUUsable"
+ },
+ "15001": {
+  "size": 16,
+  "format": "3i",
+  "name": "CPUAddFlag"
+ },
+ "15003": {
+  "size": 8,
+  "format": "i",
+  "name": "PlayerUsable"
+ },
+ "15004": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveRecipe"
+ },
+ "15005": {
+  "size": 8,
+  "format": "i",
+  "name": "MovePriority"
+ },
+ "15006": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveComboPriority"
+ },
+ "15007": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveAttackFrame"
+ },
+ "15008": {
+  "size": 4,
+  "format": "",
+  "name": "MoveHigh"
+ },
+ "15009": {
+  "size": 4,
+  "format": "",
+  "name": "MoveLow"
+ },
+ "15010": {
+  "size": 4,
+  "format": "",
+  "name": "MoveThrow"
+ },
+ "15011": {
+  "size": 8,
+  "format": "i",
+  "name": "JumpAvoidPriority"
+ },
+ "15012": {
+  "size": 8,
+  "format": "i",
+  "name": "EnemyGuardStunPriority"
+ },
+ "15013": {
+  "size": 8,
+  "format": "i",
+  "name": "EnemyDamageStunPriority"
+ },
+ "15014": {
+  "size": 8,
+  "format": "i",
+  "name": "EnemyAttackPriority"
+ },
+ "15015": {
+  "size": 12,
+  "format": "ii",
+  "name": "MoveCancellableFrames"
+ },
+ "15016": {
+  "size": 16,
+  "format": "3i",
+  "name": "MoveHoldTime"
+ },
+ "15017": {
+  "size": 12,
+  "format": "ii",
+  "name": "MoveEstimatedInterval"
+ },
+ "15018": {
+  "size": 8,
+  "format": "i",
+  "name": "CPUJumpPriority"
+ },
+ "15019": {
+  "size": 8,
+  "format": "i",
+  "name": "CPURetreatPriority"
+ },
+ "15020": {
+  "size": 20,
+  "format": "4i",
+  "name": "CPULevel"
+ },
+ "15021": {
+  "size": 8,
+  "format": "i",
+  "name": "EnemyAirbornePriority"
+ },
+ "15022": {
+  "size": 20,
+  "name": "HeatValuePriority",
+  "format": "4i"
+ },
+ "15023": {
+  "size": 8,
+  "format": "i",
+  "name": "MoveTarget"
+ },
+ "15024": {
+  "size": 72,
+  "format": "32s32si",
+  "name": "TempPriorityMultiplier"
+ },
+ "15025": {
+  "size": 24,
+  "name": "TempPriorityMultiplierInterval",
+  "format": "5i"
+ },
+ "15026": {
+  "size": 16,
+  "format": "3i",
+  "name": "CPUPressInputDuringFrames"
+ },
+ "16000": {
+  "size": 44
+ },
+ "16001": {
+  "size": 44
+ },
+ "17000": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_StandingNormal"
+ },
+ "17001": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_AirNormal"
+ },
+ "17002": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_StandingSpecial"
+ },
+ "17003": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_AirSpecial"
+ },
+ "17004": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_StandingSuper"
+ },
+ "17005": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_AirSuper"
+ },
+ "17006": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_CrouchingNormal"
+ },
+ "17007": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_GroundThrow"
+ },
+ "17008": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_AirThrow"
+ },
+ "17009": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_IntroAction"
+ },
+ "17010": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_DeadAngle"
+ },
+ "17011": {
+  "size": 48,
+  "format": "32s3i",
+  "name": "AttackDefaults_Grab"
+ },
+ "17012": {
+  "size": 16,
+  "format": "3i",
+  "name": "AttackDefaults_Throw"
+ },
+ "17013": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_NoAttack"
+ },
+ "17014": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_CrouchNoAttack"
+ },
+ "17015": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_AirNoAttack"
+ },
+ "17016": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_Sweep"
+ },
+ "17017": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_Astral"
+ },
+ "17018": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_AirAstral"
+ },
+ "17019": {
+  "size": 4,
+  "format": "",
+  "name": "AttackDefaults_FinishAction"
+ },
+ "18001": {
+  "size": 4,
+  "format": "",
+  "name": "ClearCommonActionControl"
+ },
+ "18003": {
+  "size": 132,
+  "name": "Mouth",
+  "format": "128s"
+ },
+ "18004": {
+  "size": 12,
+  "format": "ii",
+  "name": "SetPrivateValue"
+ },
+ "18005": {
+  "size": 12,
+  "format": "ii",
+  "name": "AddPrivateValue"
+ },
+ "18006": {
+  "size": 12,
+  "format": "ii",
+  "name": "PrivateValuePercentage"
+ },
+ "18007": {
+  "size": 16,
+  "format": "3i",
+  "name": "RandomAddPrivateValue"
+ },
+ "18008": {
+  "size": 4,
+  "format": "",
+  "name": "EndDemo"
+ },
+ "18009": {
+  "size": 8,
+  "format": "i",
+  "name": "CrouchState"
+ },
+ "18010": {
+  "size": 4,
+  "format": "",
+  "name": "WinAction"
+ },
+ "18011": {
+  "size": 148,
+  "format": "16s128s",
+  "name": "MouthOnVoiceline"
+ },
+ "19000": {
+  "size": 8,
+  "format": "i",
+  "name": "SetPositionZ"
+ },
+ "19001": {
+  "size": 8,
+  "format": "i",
+  "name": "AddPositionZ"
+ },
+ "19002": {
+  "size": 4,
+  "format": "",
+  "name": "PushPositionZ"
+ },
+ "19003": {
+  "size": 4,
+  "format": "",
+  "name": "PopPositionZ"
+ },
+ "19004": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddPositionZ"
+ },
+ "19005": {
+  "size": 8,
+  "format": "i",
+  "name": "SetSpeedZ"
+ },
+ "19006": {
+  "size": 8,
+  "format": "i",
+  "name": "AddSpeedZ"
+ },
+ "19007": {
+  "size": 4,
+  "format": "",
+  "name": "PushSpeedZ"
+ },
+ "19008": {
+  "size": 4,
+  "format": "",
+  "name": "PopSpeedZ"
+ },
+ "19009": {
+  "size": 8,
+  "format": "i",
+  "name": "SpeedZPercentage"
+ },
+ "19010": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddSpeedZ"
+ },
+ "19011": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAccelerationZ"
+ },
+ "19012": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAccelerationZ"
+ },
+ "19013": {
+  "size": 4,
+  "format": "",
+  "name": "PushAccelerationZ"
+ },
+ "19014": {
+  "size": 4,
+  "format": "",
+  "name": "PopAccelerationZ"
+ },
+ "19015": {
+  "size": 8,
+  "format": "i",
+  "name": "AccelerationZPercentage"
+ },
+ "19016": {
+  "size": 12,
+  "format": "ii",
+  "name": "RandomAddAccelerationZ"
+ },
+ "20000": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraControl"
+ },
+ "20001": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraFast"
+ },
+ "20002": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraNoCeiling"
+ },
+ "20003": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraNoScreenCollision"
+ },
+ "20004": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraControlInfinity"
+ },
+ "20005": {
+  "size": 12,
+  "format": "ii",
+  "name": "CameraForAstralHeat"
+ },
+ "20006": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraWinnerControlStop"
+ },
+ "20007": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraLookAtEnemy"
+ },
+ "20008": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraBelowFloor"
+ },
+ "20009": {
+  "size": 8,
+  "format": "i",
+  "name": "CameraZoom"
+ },
+ "21000": {
+  "size": 8,
+  "format": "i",
+  "name": "AddHP"
+ },
+ "21001": {
+  "size": 8,
+  "format": "i",
+  "name": "AddHPNoKill"
+ },
+ "21002": {
+  "size": 8,
+  "format": "i",
+  "name": "LinkModelResetTime"
+ },
+ "21003": {
+  "size": 12,
+  "format": "ii",
+  "name": "MagnetismLevel"
+ },
+ "21004": {
+  "size": 8,
+  "format": "i",
+  "name": "SetColorFromPaletteIndex"
+ },
+ "21005": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreTurn"
+ },
+ "21006": {
+  "size": 12,
+  "format": "ii",
+  "name": "MoveToCenterOffset"
+ },
+ "21007": {
+  "size": 12,
+  "format": "ii",
+  "name": "TriggerObjectUpon"
+ },
+ "21008": {
+  "size": 8,
+  "format": "i",
+  "name": "ColorParent"
+ },
+ "21009": {
+  "size": 28,
+  "name": "PaletteMapping",
+  "format": "6i"
+ },
+ "21010": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreFinishStop"
+ },
+ "21011": {
+  "size": 8,
+  "format": "i",
+  "name": "DemoTimer"
+ },
+ "21012": {
+  "size": 40,
+  "name": "TriggerUpon",
+  "format": "32si"
+ },
+ "21013": {
+  "size": 40,
+  "name": "TriggerUponOnOldestObjectWithName",
+  "format": "32si"
+ },
+ "22000": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAirJumps"
+ },
+ "22001": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAirJumps"
+ },
+ "22002": {
+  "size": 4,
+  "format": "",
+  "name": "ResetAirDashes"
+ },
+ "22003": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAirDashes"
+ },
+ "22004": {
+  "size": 12,
+  "format": "ii",
+  "name": "LandingRecovery"
+ },
+ "22005": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "DebugPrint"
+ },
+ "22006": {
+  "size": 8,
+  "format": "i",
+  "name": "CollidableInvincibility"
+ },
+ "22007": {
+  "size": 8,
+  "format": "i",
+  "name": "Invincibility"
+ },
+ "22008": {
+  "size": 8,
+  "format": "i",
+  "name": "InvincibilityDuration"
+ },
+ "22009": {
+  "size": 8,
+  "format": "i",
+  "name": "InvincibleSprite"
+ },
+ "22019": {
+  "size": 20,
+  "format": "4i",
+  "name": "defineInvincibility"
+ },
+ "22020": {
+  "size": 8,
+  "format": "i",
+  "name": "GuardPoint"
+ },
+ "22021": {
+  "size": 8,
+  "format": "i",
+  "name": "InvincibilityLevel"
+ },
+ "22022": {
+  "size": 8,
+  "format": "i",
+  "name": "StrikeProjectileInvincibility"
+ },
+ "22023": {
+  "size": 8,
+  "format": "i",
+  "name": "ProjectileInvincibility"
+ },
+ "22024": {
+  "size": 8,
+  "format": "i",
+  "name": "InvincibilityHealth"
+ },
+ "22025": {
+  "size": 16,
+  "format": "3i",
+  "name": "InvincibilityAttributes"
+ },
+ "22026": {
+  "size": 8,
+  "format": "i",
+  "name": "BurstInvincibility"
+ },
+ "22027": {
+  "size": 8,
+  "format": "i",
+  "name": "HighInvincibility"
+ },
+ "22028": {
+  "size": 8,
+  "format": "i",
+  "name": "MidInvincibility"
+ },
+ "22029": {
+  "size": 8,
+  "format": "i",
+  "name": "LowInvincibility"
+ },
+ "22030": {
+  "size": 8,
+  "format": "i",
+  "name": "UnblockableInvincibility"
+ },
+ "22031": {
+  "size": 12,
+  "format": "ii",
+  "name": "InvincibilityHitstop"
+ },
+ "22032": {
+  "size": 8,
+  "format": "i",
+  "name": "PretendNoInvincibilityIfFail"
+ },
+ "22033": {
+  "size": 8,
+  "format": "i",
+  "name": "ThrowInvincibility"
+ },
+ "22034": {
+  "size": 8,
+  "format": "i",
+  "name": "AirAttackInvincibility"
+ },
+ "22035": {
+  "size": 8,
+  "format": "i",
+  "name": "InvincibilityChipDamage"
+ },
+ "22036": {
+  "size": 8,
+  "format": "i",
+  "name": "DollInvincibility"
+ },
+ "22037": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreProjectile"
+ },
+ "23000": {
+  "size": 16,
+  "format": "3i",
+  "name": "Wind"
+ },
+ "23001": {
+  "size": 12,
+  "format": "ii",
+  "name": "ExternalForcesRate"
+ },
+ "23002": {
+  "size": 4,
+  "format": "",
+  "name": "JumpInputLimit"
+ },
+ "23003": {
+  "size": 36,
+  "format": "8i",
+  "name": "ResourceGauge"
+ },
+ "23004": {
+  "size": 12,
+  "format": "ii",
+  "name": "HideResourceGaugeIfZero"
+ },
+ "23005": {
+  "size": 12,
+  "format": "ii",
+  "name": "ResourceGaugeDigit"
+ },
+ "23006": {
+  "size": 12,
+  "format": "ii",
+  "name": "ResourceGaugeIcon"
+ },
+ "23007": {
+  "size": 12,
+  "format": "iI",
+  "name": "ResourceGaugeColor",
+  "hex": [
+   1
+  ]
+ },
+ "23008": {
+  "size": 12,
+  "format": "ii",
+  "name": "ResourceGaugeVisibility"
+ },
+ "23009": {
+  "size": 12,
+  "format": "ii",
+  "name": "ResourceGaugeVisibility2"
+ },
+ "23010": {
+  "size": 12,
+  "format": "ii",
+  "name": "ResourceGaugeFlashIfFull"
+ },
+ "23011": {
+  "size": 8,
+  "format": "i",
+  "name": "AddToComboCounter"
+ },
+ "23012": {
+  "size": 16,
+  "format": "3i",
+  "name": "SelfWindRate"
+ },
+ "23013": {
+  "size": 8,
+  "format": "i",
+  "name": "FloorCollision"
+ },
+ "23014": {
+  "size": 4,
+  "format": "",
+  "name": "ResetExternalForces"
+ },
+ "23015": {
+  "size": 8,
+  "format": "i",
+  "name": "RenderLayer"
+ },
+ "23016": {
+  "size": 4,
+  "format": "",
+  "name": "SkeletonPaletteEffect"
+ },
+ "23017": {
+  "size": 8,
+  "format": "i",
+  "name": "ClashCancel"
+ },
+ "23018": {
+  "size": 8,
+  "format": "i",
+  "name": "DemoEndOnVoicelineEnd"
+ },
+ "23019": {
+  "size": 8,
+  "format": "i",
+  "name": "ExternalForcesXMultiplier"
+ },
+ "23020": {
+  "size": 8,
+  "format": "i",
+  "name": "SetMaxHP"
+ },
+ "23021": {
+  "size": 8,
+  "format": "i",
+  "name": "SetCurrentHP"
+ },
+ "23022": {
+  "size": 8,
+  "format": "i",
+  "name": "NoDamageAction"
+ },
+ "23023": {
+  "size": 4,
+  "format": "",
+  "name": "CopyPlayerDirection"
+ },
+ "23024": {
+  "size": 8,
+  "format": "i",
+  "name": "SetBackground"
+ },
+ "23025": {
+  "size": 8,
+  "format": "i",
+  "name": "KeepBackground"
+ },
+ "23026": {
+  "size": 8,
+  "format": "i",
+  "name": "LandingHeight"
+ },
+ "23027": {
+  "size": 4,
+  "format": "",
+  "name": "AttackOff"
+ },
+ "23028": {
+  "size": 12,
+  "format": "ii",
+  "name": "InstantProjectileInit"
+ },
+ "23029": {
+  "size": 16,
+  "format": "3i",
+  "name": "SendSignal"
+ },
+ "23030": {
+  "size": 68,
+  "name": "CallPrivateFunction",
+  "format": "32s8i"
+ },
+ "23031": {
+  "size": 8,
+  "format": "i",
+  "name": "DashKeepInputTime"
+ },
+ "23032": {
+  "size": 8,
+  "format": "i",
+  "name": "SetPositionXByScreenPercentage"
+ },
+ "23033": {
+  "size": 8,
+  "format": "i",
+  "name": "SetPositionYByScreenPercentage"
+ },
+ "23034": {
+  "size": 8,
+  "format": "i",
+  "name": "MugenTime"
+ },
+ "23035": {
+  "size": 8,
+  "format": "i",
+  "name": "KeepAngle"
+ },
+ "23036": {
+  "size": 4,
+  "format": "",
+  "name": "GuardPointStrikeProjectileCheck"
+ },
+ "23037": {
+  "size": 4,
+  "format": "",
+  "name": "GuardPointProjectileCheck"
+ },
+ "23038": {
+  "size": 12,
+  "format": "iI",
+  "name": "ResourceGaugeFullColor",
+  "hex": [
+   1
+  ]
+ },
+ "23039": {
+  "size": 12,
+  "format": "ii",
+  "name": "ResourceStockAmount"
+ },
+ "23040": {
+  "size": 12,
+  "format": "ii",
+  "name": "BackupGaugeText"
+ },
+ "23041": {
+  "size": 12,
+  "format": "ii",
+  "name": "ResourceGaugeKeepFlash"
+ },
+ "23042": {
+  "size": 4,
+  "format": "",
+  "name": "PassHitSignalToParentAlt"
+ },
+ "23066": {
+  "size": 8,
+  "format": "i",
+  "name": "PassHitSignalToParent"
+ },
+ "23067": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "LinkArgumentedParticle"
+ },
+ "23068": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAngleByDirectionSign"
+ },
+ "23069": {
+  "size": 8,
+  "format": "i",
+  "name": "ForceShadowOn"
+ },
+ "23070": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableMovement"
+ },
+ "23071": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableNormalBlock"
+ },
+ "23072": {
+  "size": 4,
+  "format": "",
+  "name": "CtrlDirectionReverse"
+ },
+ "23073": {
+  "size": 4,
+  "format": "",
+  "name": "CtrlDirectionTowardsTarget"
+ },
+ "23074": {
+  "size": 4,
+  "format": "",
+  "name": "CtrlDirectionLeft"
+ },
+ "23075": {
+  "size": 4,
+  "format": "",
+  "name": "CtrlDirectionRight"
+ },
+ "23076": {
+  "size": 4,
+  "format": "",
+  "name": "AddToNegativePenalty"
+ },
+ "23077": {
+  "size": 8,
+  "format": "i",
+  "name": "SlowField"
+ },
+ "23078": {
+  "size": 8,
+  "format": "i",
+  "name": "ShareHitstopToParent"
+ },
+ "23079": {
+  "size": 8,
+  "format": "i",
+  "name": "PushbackAppliesToObject"
+ },
+ "23080": {
+  "size": 16,
+  "format": "3i",
+  "name": "SetPreSkillCheckBit"
+ },
+ "23081": {
+  "size": 8,
+  "format": "i",
+  "name": "ColorIsAdditive"
+ },
+ "23082": {
+  "size": 20,
+  "name": "CheckStageName",
+  "format": "16s"
+ },
+ "23083": {
+  "size": 8,
+  "format": "i",
+  "name": "StopClockDuringState"
+ },
+ "23084": {
+  "size": 8,
+  "format": "i",
+  "name": "HideHUD"
+ },
+ "23085": {
+  "size": 8,
+  "format": "i",
+  "name": "LimitTurnaround"
+ },
+ "23086": {
+  "size": 8,
+  "format": "i",
+  "name": "IgnoreSelfPushback"
+ },
+ "23087": {
+  "size": 8,
+  "format": "i",
+  "name": "IncreaseCollisionDownwards"
+ },
+ "23088": {
+  "size": 12,
+  "format": "ii",
+  "name": "AstralHeatCleanup"
+ },
+ "23089": {
+  "size": 36
+ },
+ "23090": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableObjectHitbox"
+ },
+ "23091": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableHurtboxes"
+ },
+ "23093": {
+  "size": 8,
+  "format": "i",
+  "name": "SetHikariAlpha"
+ },
+ "23094": {
+  "size": 8,
+  "format": "i"
+ },
+ "23095": {
+  "size": 8,
+  "format": "i"
+ },
+ "23096": {
+  "size": 8,
+  "format": "i"
+ },
+ "23097": {
+  "size": 8,
+  "format": "i"
+ },
+ "23098": {
+  "size": 8,
+  "format": "i"
+ },
+ "23099": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAbsoluteRed"
+ },
+ "23100": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAbsoluteRed"
+ },
+ "23101": {
+  "size": 8,
+  "format": "i",
+  "name": "AbsoluteRedPercentage"
+ },
+ "23102": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAbsoluteRedPerFrame"
+ },
+ "23103": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAbsoluteRedPerFrame"
+ },
+ "23104": {
+  "size": 8,
+  "format": "i",
+  "name": "AbsoluteRedPercentagePerFrame"
+ },
+ "23105": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAbsoluteGreen"
+ },
+ "23106": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAbsoluteGreen"
+ },
+ "23107": {
+  "size": 8,
+  "format": "i",
+  "name": "AbsoluteGreenPercentage"
+ },
+ "23108": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAbsoluteGreenPerFrame"
+ },
+ "23109": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAbsoluteGreenPerFrame"
+ },
+ "23110": {
+  "size": 8,
+  "format": "i",
+  "name": "AbsoluteGreenPercentagePerFrame"
+ },
+ "23111": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAbsoluteBlue"
+ },
+ "23112": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAbsoluteBlue"
+ },
+ "23113": {
+  "size": 8,
+  "format": "i",
+  "name": "AbsoluteBluePercentage"
+ },
+ "23114": {
+  "size": 8,
+  "format": "i",
+  "name": "SetAbsoluteBluePerFrame"
+ },
+ "23115": {
+  "size": 8,
+  "format": "i",
+  "name": "AddAbsoluteBluePerFrame"
+ },
+ "23116": {
+  "size": 8,
+  "format": "i",
+  "name": "AbsoluteBluePercentagePerFrame"
+ },
+ "23117": {
+  "size": 12,
+  "format": "Ii",
+  "name": "ApplyTintOverDuration",
+  "hex": [
+   0
+  ]
+ },
+ "23118": {
+  "size": 8,
+  "format": "I",
+  "name": "ApplyTint",
+  "hex": true
+ },
+ "23119": {
+  "size": 16,
+  "format": "I2i",
+  "name": "ApplyTintAlt",
+  "hex": [
+   0
+  ]
+ },
+ "23120": {
+  "size": 4,
+  "format": "",
+  "name": "EndTintBlend"
+ },
+ "23121": {
+  "size": 8,
+  "format": "i"
+ },
+ "23122": {
+  "size": 8,
+  "format": "i",
+  "name": "TintRelativeToPalette"
+ },
+ "23130": {
+  "size": 16,
+  "format": "3i",
+  "name": "ApplyNegativeTint"
+ },
+ "23131": {
+  "size": 4,
+  "format": ""
+ },
+ "23132": {
+  "size": 8,
+  "format": "i"
+ },
+ "23141": {
+  "size": 8,
+  "format": "i",
+  "name": "OverrideAirUntechableTime"
+ },
+ "23142": {
+  "size": 8,
+  "format": "i",
+  "name": "MultiAttackObjectStopOnGuardpoint"
+ },
+ "23143": {
+  "size": 16,
+  "format": "3i",
+  "name": "TravelFromPointToPoint"
+ },
+ "23144": {
+  "size": 48,
+  "name": "Homing",
+  "format": "11i"
+ },
+ "23145": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "PreviousStateCheck"
+ },
+ "23146": {
+  "size": 40,
+  "name": "IfObjectHitByStateLast",
+  "format": "i32s"
+ },
+ "23147": {
+  "size": 4,
+  "format": "",
+  "name": "EmptyHeat"
+ },
+ "23148": {
+  "size": 36,
+  "format": "32s",
+  "name": "CurrentStateCheck"
+ },
+ "23149": {
+  "size": 8,
+  "format": "i"
+ },
+ "23150": {
+  "size": 8,
+  "format": "I",
+  "name": "OutlineFlash",
+  "hex": true
+ },
+ "23151": {
+  "size": 12,
+  "format": "ii",
+  "name": "TeleportToPositionPoint"
+ },
+ "23152": {
+  "size": 8,
+  "format": "i",
+  "name": "HeatGainMultiplier"
+ },
+ "23153": {
+  "size": 8,
+  "format": "i",
+  "name": "SmoothAddX"
+ },
+ "23154": {
+  "size": 8,
+  "format": "i",
+  "name": "SmoothSetX"
+ },
+ "23155": {
+  "size": 44,
+  "name": "SetObjectReferenceName",
+  "format": "i32si"
+ },
+ "23156": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "CheckIfReferencedObjectExists"
+ },
+ "23157": {
+  "size": 8,
+  "format": "i",
+  "name": "PlayAstralBGM"
+ },
+ "23158": {
+  "size": 16,
+  "format": "3i",
+  "name": "MakotoDriveGauge"
+ },
+ "23159": {
+  "size": 36,
+  "format": "32s",
+  "auto": "autostr",
+  "name": "ChallengeModeMarker"
+ },
+ "23160": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableBarrier"
+ },
+ "23161": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableDash"
+ },
+ "23162": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableBackdash"
+ },
+ "23163": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableOverdrive"
+ },
+ "23164": {
+  "size": 8,
+  "format": "i",
+  "name": "DisableCrouch"
+ },
+ "23177": {
+  "size": 4,
+  "format": "",
+  "name": "InNeutral"
+ },
+ "23178": {
+  "size": 8,
+  "format": "i",
+  "name": "FreezeSprite"
+ },
+ "23179": {
+  "size": 8,
+  "format": "i"
+ },
+ "23180": {
+  "size": 8,
+  "format": "i",
+  "name": "TurnIntoTransparentShadow"
+ },
+ "23181": {
+  "size": 8,
+  "format": "i",
+  "name": "HeatCooldown"
+ },
+ "23182": {
+  "size": 8,
+  "format": "i",
+  "name": "SMPHandler"
+ },
+ "23183": {
+  "size": 48,
+  "name": "SpriteCall",
+  "format": "32s3i"
+ }
+}

@@ -1,0 +1,39 @@
+BlazTools for Windows
+=====================
+
+Double-click BlazTools.exe. The app includes Python and the three game
+databases. The executable is all you need to run it.
+
+Drop PAC, HIP, HPL or DDS files to unpack them. Drop whole unpacked folders
+to pack them. Choose one output folder per batch. Unpack creates one folder
+per file there. Pack writes rebuilt files directly into that location.
+After unpacking a single file, Pack this folder reuses the input and asks
+for an output folder. Ctrl+U and Ctrl+P open the input pickers.
+See README.txt for the folder layout and supported image formats.
+
+Command line
+------------
+For a noninteractive job, use --cli and wait for the process to finish.
+This mode runs without the desktop prompts. Files unpack beside the source.
+Rebuilt files go into ready_for_game beside the input folder.
+
+    BlazTools.exe --cli char_rg_img.pac
+    BlazTools.exe --cli char_rg_img
+    BlazTools.exe --cli char_rg_scr.pac
+    BlazTools.exe --cli char_rg_scr
+
+Use the normal file argument above for a repackable folder. The low-level
+unpack subcommand extracts raw top-level entries only. Run --help for syntax.
+
+Build from source
+-----------------
+Extract the entire kit. In the project root with 64-bit Python 3.12
+and Tk installed, run these commands in PowerShell.
+
+    python -m pip install Pillow==11.3.0 PyInstaller==6.12.0
+    python -m unittest discover -s tests
+    .\windows\build.cmd
+
+Use dist\BlazTools.exe. The build replaces any previous EXE in dist and
+includes Pillow, Tk, the icon and all three command databases. Builds are
+unsigned. Tested with 64-bit Python 3.12.10 on Windows 11.
