@@ -12,8 +12,11 @@ from tkinter import filedialog, font, messagebox
 
 import bbchar
 import bbmedia
+import bbpreview
+from bbversion import TITLE
 from filedrop import enable_drop
 from batch_report import BatchReport, rows_for
+from palette_preview import PalettePreview
 
 
 FACE = '#d4d0c8'
@@ -104,7 +107,7 @@ def symbol(rows, scale):
 class Window:
     def __init__(self, root):
         self.root = root
-        root.title('BlazTools')
+        root.title(TITLE)
         root.configure(bg=FACE)
         root.iconbitmap(str(ICON))
         root.resizable(False, False)
@@ -115,6 +118,11 @@ class Window:
         self.output = None
         self.report_rows = []
         self.report_window = None
+        self.preview_window = None
+        self.templates = bbpreview.template_folder()
+        self.palmod = self.templates/'palmod' if self.templates else None
+        self.layout = 'Community'
+        self.palettes = []
         self.last_dir = None
         self.save_dirs = {}
         self.font = ('Tahoma', -px(12))
@@ -142,7 +150,7 @@ class Window:
         banner.create_text(px(56), px(44), anchor='w', fill='white', text='BlazTools',
                            font=('Tahoma', -px(10), 'bold', 'italic'))
         banner.create_text(px(378), px(27), anchor='e', fill='white',
-                           text='CSE   |   CPE   |   CF', font=('Tahoma', -px(11), 'bold'))
+                           text='CSE  |  CPE  |  CF  |  P4U2', font=('Tahoma', -px(11), 'bold'))
 
         self.text_font = font.Font(root=root, font=('Tahoma', -px(14), 'bold'))
         self.status = tk.Label(body, font=self.text_font, anchor='w', bd=0, relief='flat')
@@ -163,6 +171,8 @@ class Window:
 
         self.buttons = [action('Unpack file...', lambda: self.choose(0), 0),
                         action('Pack folder...', lambda: self.choose(1), 1)]
+        self.browse = action('Preview palette...', self.preview_files)
+        self.preview = action('Preview', lambda: self.show_preview(self.palettes))
         self.link = action('Open folder', self.open_result, 0)
         self.repack = action('Pack this folder', self.pack_output, 1)
         self.reset = action('New task', self.home)
@@ -179,15 +189,25 @@ class Window:
         root.after(80, self.poll)
 
     def show_actions(self, *buttons):
+        if self.palettes and self.link in buttons:
+            buttons = (*buttons[:-1], self.preview, buttons[-1])
         for old in self.visible:
             old.place_forget()
         self.visible = buttons
         if not buttons:
             return
+        if self.repack in buttons:
+            if len(buttons) == 4:
+                self.link.configure(text='Open folder', image='')
+                self.repack.configure(text='Pack this folder', image='')
+            else:
+                self.repack.configure(text='  Pack this folder', image=self.icons[1])
         width = (390 - (len(buttons)-1)*8) / len(buttons)
-        for i, button in enumerate(buttons):
-            button.place(x=self.px(10+i*(width+8)), y=self.px(168),
-                         width=self.px(width), height=self.px(38))
+        widths = (98, 114, 74, 80) if len(buttons) == 4 else [width]*len(buttons)
+        x = 10
+        for button, size in zip(buttons, widths):
+            button.place(x=self.px(x), y=self.px(168), width=self.px(size), height=self.px(38))
+            x += size + 8
 
     def home(self):
         if self.busy:
@@ -197,7 +217,24 @@ class Window:
         self.set_status('Drag and drop or use the buttons below', BLUE)
         self.hint.configure(text=f'Drop files or unpacked folders {self.drop_target}.\n'
                                  'Then choose where to save the results.')
-        self.show_actions(*self.buttons)
+        self.palettes = []
+        self.show_actions(*self.buttons, self.browse)
+
+    def preview_files(self):
+        parent = self.preview_window
+        if parent is None or not parent.winfo_exists():
+            parent = self.root
+        paths = filedialog.askopenfilenames(parent=parent, title='Preview palettes',
+                    filetypes=[('Palettes', '*.cfpl *.hpl')], initialdir=self.last_dir or '')
+        if paths:
+            self.last_dir = Path(paths[0]).parent
+            self.show_preview(paths)
+
+    def show_preview(self, paths):
+        if self.preview_window and self.preview_window.winfo_exists():
+            self.preview_window.set_files(paths)
+        else:
+            self.preview_window = PalettePreview(self, paths)
 
     def pack_output(self):
         if not self.busy and self.output and self.repack in self.visible:
@@ -234,9 +271,10 @@ class Window:
         if self.last_dir:
             opts['initialdir'] = str(self.last_dir)
         if index == 0:
-            paths = filedialog.askopenfilenames(title='Unpack BlazBlue archives',
-                    filetypes=[('BlazBlue files', '*.pac *.hip *.hpl *.dds'), ('PAC archives', '*.pac'),
-                               ('Images and palettes', '*.hip *.hpl *.dds')], **opts)
+            media = ' '.join('*' + ext for ext in bbmedia.DIRECT)
+            paths = filedialog.askopenfilenames(title='Unpack game files',
+                    filetypes=[('Supported files', '*.pac ' + media), ('PAC archives', '*.pac'),
+                               ('Images and palettes', media), ('BBCF_IM palettes', '*.cfpl')], **opts)
         else:
             folder = filedialog.askdirectory(title='Pack - Select the unpacked input folder',
                                              mustexist=True, **opts)
@@ -260,7 +298,7 @@ class Window:
                                 f'drop its parent folder "{path.parent.name}" {self.drop_target}.'))
                 continue
             if not pack and (not path.is_file() or path.suffix.lower() not in bbmedia.TYPES):
-                problems.append((path, 'Choose a PAC, HIP, HPL, DDS or an unpacked folder.'))
+                problems.append((path, bbmedia.INPUT_HINT))
                 continue
             self.last_dir = path.parent
             try:
@@ -370,6 +408,8 @@ class Window:
 
     def finish(self, done, problems, warnings):
         self.busy = False
+        self.palettes = [out for out, _, _ in done if
+                         out.name.lower().endswith(('.cfpl_files', '.hpl_files', '.cfpl', '.hpl'))]
         if problems or warnings or len(done) > 1:
             self.report_rows = rows_for(done, problems, warnings)
             if problems or warnings:

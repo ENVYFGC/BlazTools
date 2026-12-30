@@ -13,7 +13,13 @@ if errorlevel 1 (
     echo Install Pillow with python -m pip install Pillow==11.3.0
     goto fail
 )
-python -m PyInstaller --noconfirm --onefile --windowed --noupx --exclude-module numpy --exclude-module matplotlib --name BlazTools --paths "." --specpath "build" --add-data "../db/*_commanddb.json:db" --add-data "../windows/BlazTools.ico:." --icon "../windows/BlazTools.ico" "windows\launcher.py"
+python -B bbversion.py
+if errorlevel 1 goto fail
+set "SHEETS="
+if exist "preview-templates\00.bmp" set "SHEETS=--add-data ../preview-templates:preview-templates"
+if exist "preview-templates\00.png" set "SHEETS=--add-data ../preview-templates:preview-templates"
+if exist "preview-templates\palmod\00.dat" set "SHEETS=--add-data ../preview-templates:preview-templates"
+python -m PyInstaller %SHEETS% --noconfirm --onefile --windowed --noupx --exclude-module numpy --exclude-module matplotlib --name BlazTools --version-file "%CD%\build\version.txt" --paths "." --specpath "build" --add-data "../db/*_commanddb.json:db" --add-data "../windows/BlazTools.ico:." --icon "../windows/BlazTools.ico" "windows\launcher.py"
 if errorlevel 1 goto fail
 echo Built "%CD%\dist\BlazTools.exe"
 popd

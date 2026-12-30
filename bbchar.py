@@ -1,7 +1,10 @@
-"""BlazTools for BlazBlue CSE, CPE and CF.
+"""BlazTools for BlazBlue CSE, CPE, CF and Persona 4 Arena Ultimax.
+
+  python bbchar.py --version
+      Show the BlazTools version.
 
   python bbchar.py <file>
-      Unpack a PAC, HIP, HPL or DDS file. Keep the original filename.
+      Unpack a PAC, HIP, HPL, CFPL or DDS file. Keep the original filename.
       PNG conversion requires Pillow.
 
   python bbchar.py <folder>
@@ -16,6 +19,7 @@
 """
 from pathlib import Path
 import bbmedia
+from bbversion import TITLE
 import json
 import os
 import struct
@@ -140,7 +144,7 @@ CLOSERS = set(BLOCKS.values())
 
 def load_db(path):
     db = {}
-    for k, v in json.load(open(path, encoding='utf-8')).items():
+    for k, v in json.loads(Path(path).read_text(encoding='utf-8')).items():
         fmt = '<' + v.get('format', '')
         size = v.get('size') or struct.calcsize(fmt) + 4
         extra = size - 4 - struct.calcsize(fmt)  # Preserve fields missing from the command database.
@@ -162,9 +166,10 @@ def show(v, as_hex=False):
     return str(v)
 
 
-def cmd_script(src, dbpath, out=None, note=None):
+def decode_script(data, dbpath, note=None):
+    if len(data) < 4:
+        raise ValueError('Incomplete script header.')
     db = load_db(dbpath)
-    data = open(src, 'rb').read()
     count = struct.unpack_from('<I', data, 0)[0]
     code = 4 + count * 0x24
     lines, depth, p, unknown = ([note] if note else []), 0, code, 0
@@ -188,13 +193,18 @@ def cmd_script(src, dbpath, out=None, note=None):
         if op in BLOCKS:
             depth += 1
         p += size
-    result = '\n'.join(lines) + '\n'
+    return '\n'.join(lines) + '\n', count, len(lines), p == len(data) and not unknown
+
+
+def cmd_script(src, dbpath, out=None, note=None, *, quiet=False):
+    result, count, lines, ok = decode_script(Path(src).read_bytes(), dbpath, note)
     if out:
-        open(out, 'w', encoding='utf-8').write(result)
+        Path(out).write_text(result, encoding='utf-8')
     else:
         sys.stdout.write(result)
-    ok = p == len(data) and not unknown
-    print('%s: %d states, %d lines, %s' % (src, count, len(lines), 'read to the end' if ok else 'did NOT reach the end'), file=sys.stderr)
+    if not quiet:
+        status = 'read to the end' if ok else 'did NOT reach the end'
+        print(f'{src}: {count} states, {lines} lines, {status}', file=sys.stderr)
     return ok
 
 
@@ -289,22 +299,21 @@ def db_path(game):
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'db', '%s_commanddb.json' % game)
 
 
-def quiet_script(path, game, out, note=None):
-    stderr, sys.stderr = sys.stderr, open(os.devnull, 'w')
-    try:
-        return cmd_script(path, db_path(game), out, note)
-    finally:
-        sys.stderr.close()
-        sys.stderr = stderr
+def is_script(name, suffix='.bin'):
+    name = name.lower()
+    return name.startswith('scr_') and name.endswith(suffix)
 
 
-def pick_game(folder, candidates):
+def pick_game(folder, candidates, scripts=None):
     """Use the first database that decodes the largest script in full."""
-    bins = sorted((n for n in os.listdir(folder) if n.startswith('scr_') and n.endswith('.bin')),
-                  key=lambda n: -os.path.getsize(os.path.join(folder, n)))
-    if bins:
+    if scripts is None:
+        scripts = [n for n in os.listdir(folder) if is_script(n)]
+    if scripts:
+        largest = max((Path(folder) / n for n in scripts), key=lambda p: p.stat().st_size)
+        data = largest.read_bytes()
         for game in candidates:
-            if quiet_script(os.path.join(folder, bins[0]), game, os.devnull):
+            _, _, _, complete = decode_script(data, db_path(game))
+            if complete:
                 return game
     return candidates[0]
 
@@ -312,8 +321,9 @@ def pick_game(folder, candidates):
 def game_of_folder(folder):
     """Read the game tag or fall back to script detection."""
     for n in os.listdir(folder):
-        if n.startswith('scr_') and n.endswith('.txt'):
-            first = open(os.path.join(folder, n), encoding='utf-8').readline()
+        if is_script(n, '.txt'):
+            with (Path(folder) / n).open(encoding='utf-8') as text:
+                first = text.readline()
             for key, label in GAMES.items():
                 if first.startswith('# game: %s ' % label):
                     return key
@@ -324,6 +334,8 @@ SKIP = {'desktop.ini', 'thumbs.db', '.ds_store'}
 
 
 def read_archive(source, name):
+    if source.startswith(b'TXAC'):
+        raise ValueError('This PAC uses TXAC. BlazTools only supports FPAC archives for P4U2.')
     return open_pac(source, name_key(name))
 
 
@@ -342,9 +354,17 @@ def cmd_pack(folder, progress=None, output_dir=None):
     pac_name = os.path.basename(folder) + '.pac'
     if not pac_name.lower().endswith('_scr.pac'):
         raise TextError('Choose the top-level folder produced by Unpack. For older media folders, unpack the original again.')
-    names = sorted((n for n in os.listdir(folder)
-                    if os.path.isfile(os.path.join(folder, n)) and not n.lower().endswith('.txt')
-                    and n.lower() not in SKIP), key=lambda s: s.lower())
+    names = []
+    for path in root.iterdir():
+        name = path.name.lower()
+        if not path.is_file() or name in SKIP or name.endswith('.check.tmp'):
+            continue
+        if name.endswith('.txt'):
+            if is_script(name, '.txt') and not path.with_suffix('.bin').is_file():
+                raise TextError(f'{path.name} needs its original {path.stem}.bin. Restore it before packing.')
+            continue
+        names.append(path.name)
+    names.sort(key=str.lower)
     if not names:
         raise TextError('%s has no files to pack' % folder)
     game = game_of_folder(folder)
@@ -352,22 +372,17 @@ def cmd_pack(folder, progress=None, output_dir=None):
     print('  game: %s' % GAMES[game])
     files = []
     for n in names:
-        blob = open(os.path.join(folder, n), 'rb').read()
-        txt = os.path.join(folder, n[:-4] + '.txt')
-        if n.startswith('scr_') and n.endswith('.bin') and os.path.exists(txt):
-            # Reject edits if the original script fails a byte-for-byte round trip.
-            check = os.path.join(folder, n + '.check.tmp')
+        blob = (root / n).read_bytes()
+        txt = (root / n).with_suffix('.txt')
+        if is_script(n) and txt.is_file():
             try:
-                quiet_script(os.path.join(folder, n), game, check)
-                same = compile_script(open(check, encoding='utf-8').read(), db) == blob
+                original, _, _, complete = decode_script(blob, db)
+                same = complete and compile_script(original, db) == blob
             except TextError:
                 same = False
-            finally:
-                if os.path.exists(check):
-                    os.remove(check)
             if not same:
-                raise TextError('%s can\'t be packed back safely: this tool doesn\'t read it 100%% correctly.' % n)
-            new = compile_script(open(txt, encoding='utf-8').read(), db)
+                raise TextError(f'Cannot rebuild {n} exactly. Restore the original .bin and remove its .txt to keep it unchanged.')
+            new = compile_script(txt.read_text(encoding='utf-8'), db)
             print('  %s -> %s%s' % (n[:-4] + '.txt', n, '' if new != blob else ' (no changes)'))
             blob = new
         files.append((n, blob))
@@ -384,21 +399,17 @@ def cmd_auto(src, progress=None, output_dir=None):
         return bbmedia.unpack(path, source, None, progress, output_dir)
     plain = read_archive(source, path.name)
     _, rows = bbmedia.records(plain)
-    if not (path.name.lower().endswith('_scr.pac') and
-            any(n.startswith('scr_') and n.endswith('.bin') for n, *_ in rows)):
+    scripts = [name for name, *_ in rows if is_script(name)]
+    if not path.name.lower().endswith('_scr.pac') or not scripts:
         return bbmedia.unpack(path, source, plain, progress, output_dir)
     out = str(bbmedia.extracted(path, output_dir))
     extract_files(src, out, plain)
-    scripts = sorted((n for n in os.listdir(out) if n.startswith('scr_') and n.endswith('.bin')),
-                     key=lambda n: -os.path.getsize(os.path.join(out, n)))
-    if not scripts:
-        return
-    locked = open(src, 'rb').read(4) not in (b'FPAC', b'DFAS')
-    game = pick_game(out, [g for g in GAMES if (g in UNLOCKED) != locked])
+    locked = source[:4] not in (b'FPAC', b'DFAS')
+    game = pick_game(out, [g for g in GAMES if (g in UNLOCKED) != locked], scripts)
     print('  game: %s' % GAMES[game])
     for name in scripts:
         path = os.path.join(out, name)
-        if quiet_script(path, game, path[:-4] + '.txt', NOTE % GAMES[game]):
+        if cmd_script(path, db_path(game), path[:-4] + '.txt', NOTE % GAMES[game], quiet=True):
             print('  %s -> %s' % (name, name[:-4] + '.txt'))
         else:
             print('  %s: could not read it all the way (see %s)' % (name, name[:-4] + '.txt'))
@@ -406,7 +417,9 @@ def cmd_auto(src, progress=None, output_dir=None):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if len(a) == 1 and os.path.isdir(a[0]):
+    if a == ['--version']:
+        print(TITLE)
+    elif len(a) == 1 and os.path.isdir(a[0]):
         try:
             cmd_pack(a[0])
         except (TextError, ValueError, OSError) as e:

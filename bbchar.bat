@@ -2,7 +2,7 @@
 setlocal
 where py >nul 2>nul && (set "PY=py -3") || (set "PY=python")
 if "%~1"=="" (
-  echo Drag a PAC, HIP, HPL or DDS file onto bbchar.bat to open it.
+  echo Drag a PAC, HIP, HPL, CFPL or DDS file onto bbchar.bat to open it.
   echo Drag the folder it made onto bbchar.bat to pack your changes back.
   pause
   exit /b

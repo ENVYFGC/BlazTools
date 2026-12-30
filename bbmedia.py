@@ -1,4 +1,4 @@
-"""Extraction and repacking of nested FPAC archives."""
+"""Extraction and repacking of FPAC archives and standalone media."""
 import hashlib
 import json
 import os
@@ -12,9 +12,29 @@ import bbimage
 
 
 META = '.blaztools'
-DIRECT = ('.hip', '.hpl', '.dds')
+DIRECT = ('.hip', '.hpl', '.cfpl', '.dds')
 TYPES = ('.pac',) + DIRECT
+INPUT_HINT = 'Choose a ' + ', '.join(ext[1:].upper() for ext in TYPES) + ' file or an unpacked folder.'
 LIMIT = 512 * 1024 * 1024
+
+HPL_HEADER = struct.pack('<4s7I', b'HPAL', 0x125, 1056, 256, 0, 0, 0x10000001, 0)
+
+
+def cfpl_slots(path, source):
+    # BBCF_IM stores eight BGRA tables after 129 bytes of palette metadata.
+    if not source.startswith(b'IMPLCF\0\0'):
+        raise ValueError('Invalid CFPL header. Choose a BBCF_IM palette.')
+    if len(source) != 8344 or struct.unpack_from('<II', source, 8) != (20, 8321):
+        raise ValueError('Incomplete or unsupported CFPL layout. Expected an 8344-byte BBCF_IM palette.')
+    slots = {}
+    for i in range(8):
+        suffix = f'_effect{i:02d}' if i else ''
+        key = f'{path.stem}{suffix}.hpl'
+        if not safe_name(key):
+            raise ValueError('Choose a shorter CFPL filename.')
+        start = 20 + 129 + i * 1024
+        slots[key] = slice(start, start + 1024)
+    return slots
 
 
 def digest(data):
@@ -46,11 +66,24 @@ def destination(folder, output_dir=None):
 
 
 def read_index(folder):
-    index = json.loads((folder/META/'index.json').read_text(encoding='utf-8'))
-    name = index['name']
-    if (index['version'] != 1 or not safe_name(name) or
-            Path(name).suffix.lower() not in TYPES):
-        raise ValueError('Invalid media folder. Unpack the original into a fresh folder.')
+    message = 'Invalid media index. Unpack the original into a fresh folder.'
+    try:
+        index = json.loads((folder/META/'index.json').read_text(encoding='utf-8'))
+    except ValueError:
+        raise ValueError(message) from None
+    if not isinstance(index, dict) or index.get('version') != 1:
+        raise ValueError(message)
+    name = index.get('name')
+    entries = index.get('entries')
+    if (not isinstance(name, str) or not safe_name(name) or Path(name).suffix.lower() not in TYPES
+            or not isinstance(entries, dict) or not isinstance(index.get('sha256'), str)):
+        raise ValueError(message)
+    if Path(name).suffix.lower() in ('.hip', '.hpl', '.dds') and entries.keys() != {name}:
+        raise ValueError(message)
+    for item in entries.values():
+        if (not isinstance(item, dict) or not isinstance(item.get('raw'), str)
+                or ('png' in item and not isinstance(item['png'], str))):
+            raise ValueError(message)
     return index
 
 
@@ -74,8 +107,10 @@ def records(data):
     if len(data)<32 or data[:4] != b'FPAC':
         raise ValueError('This file is not a supported FPAC archive.')
     start,total,count,flags,width = struct.unpack_from('<5I',data,4)
-    if not (32 <= start <= len(data) and total == len(data) and count <= 100000):
+    if not (32 <= start <= total <= len(data) and count <= 100000):
         raise ValueError('Invalid archive table or unsupported size.')
+    if total != len(data) and (total % 16 or len(data) % 16):
+        raise ValueError('Invalid archive size or alignment.')
     stride = (start-32)//count if count else 0
     if count and ((start-32)%count or stride < width+12 or width > 4096):
         raise ValueError('Unsupported archive directory layout.')
@@ -91,7 +126,7 @@ def records(data):
         used.add(name.casefold())
         field = pos+width+4
         offset,length = struct.unpack_from('<II',data,field)
-        if start+offset+length > len(data):
+        if start+offset+length > total:
             raise ValueError('Archive entry outside the file.')
         rows.append((name,field,start+offset,length))
     return start,rows
@@ -99,6 +134,7 @@ def records(data):
 
 def repack(data, start, rows, changes):
     # Preserve record widths, IDs, flags and table padding.
+    total = struct.unpack_from('<I', data, 8)[0]
     order = sorted(range(len(rows)), key=lambda i:(rows[i][2],rows[i][3]))
     out = bytearray(data[:start])
     end = start
@@ -119,12 +155,14 @@ def repack(data, start, rows, changes):
         out += blob
         end = offset+length
     if len(out) == end:
-        out += data[end:]
-    elif any(data[end:]):
+        out += data[end:total]
+    elif any(data[end:total]):
         raise ValueError('Unrecognized data at the end of this archive.')
     else:
         out += bytes(-len(out)%16)
     struct.pack_into('<I',out,8,len(out))
+    # P4U2 stores additional bytes outside the FPAC's declared length.
+    out += data[total:]
     result = bytes(out)
     _,check = records(result)
     for i,(_,_,p,n) in enumerate(check):
@@ -179,14 +217,35 @@ def checked(root, rel):
     return file
 
 
+def character_palette(src):
+    match = re.fullmatch(r'char_(\w+)_(?:img|mgn|vri)\.pac', src.name, re.I)
+    if not match:
+        return None
+    code = match[1].lower()
+    path = src.with_name(f'char_{code}_pal.pac')
+    try:
+        if not path.is_file() or path.stat().st_size > 16*1024*1024:
+            return None
+        data = path.read_bytes()
+        for name, _, offset, size in records(data)[1]:
+            if name.lower() == f'{code}00_00.hpl' and size == 1056:
+                hpl = data[offset:offset+size]
+                if hpl.startswith(b'HPAL'):
+                    return hpl[32:]
+    except (ValueError, OSError):
+        return None
+
+
 def unpack(src, source, plain, progress=None, output_dir=None):
     folder = extracted(src, output_dir)
     if folder.is_symlink() or getattr(folder, 'is_junction', lambda: False)():
         raise ValueError('Choose a regular destination folder.')
-    standalone = src.suffix.lower() in DIRECT
-    if standalone and not source.startswith((b'HIP\0',b'HPAL',b'DDS ')):
+    ext = src.suffix.lower()
+    slots = cfpl_slots(src, source) if ext == '.cfpl' else None
+    if not slots and ext in DIRECT and not source.startswith((b'HIP\0',b'HPAL',b'DDS ')):
         raise ValueError('Unrecognized image or palette header.')
     entries = {}
+    palette = character_palette(src)
     folder.mkdir(parents=True, exist_ok=True)
     meta = checked(folder,META)
     meta.mkdir(exist_ok=True)
@@ -197,7 +256,7 @@ def unpack(src, source, plain, progress=None, output_dir=None):
         raw.parent.mkdir(parents=True,exist_ok=True)
         raw.write_bytes(blob)
         row = {'raw':digest(blob)}
-        png = bbimage.png(blob)
+        png = bbimage.png(blob, palette)
         if png is not None:
             side = checked(folder,Path('png')/(key.as_posix()+'.png'))
             side.parent.mkdir(parents=True,exist_ok=True)
@@ -207,7 +266,10 @@ def unpack(src, source, plain, progress=None, output_dir=None):
         if progress and len(entries) % 25 == 0:
             progress(f'Unpacked {len(entries)} files...')
 
-    if standalone:
+    if slots:
+        for key, region in slots.items():
+            export(Path(key), HPL_HEADER + source[region])
+    elif ext in DIRECT:
         export(Path(src.name),source)
     else:
         walk(plain,Path(),export)
@@ -219,12 +281,18 @@ def unpack(src, source, plain, progress=None, output_dir=None):
     return len(entries),images
 
 
-def pack(folder, read_archive, write_archive, progress=None, output_dir=None):
+def rebuild(folder, read_archive=None, write_archive=None, progress=None):
     index = read_index(folder)
     name = index['name']
     source = (folder/META/'source.bin').read_bytes()
     if digest(source) != index['sha256']:
         raise ValueError('Original archive copy changed. Unpack the original again.')
+    ext = Path(name).suffix.lower()
+    if read_archive is None and ext not in ('.cfpl', '.hpl'):
+        raise ValueError('Choose an unpacked CFPL or HPL palette.')
+    slots = cfpl_slots(Path(name), source) if ext == '.cfpl' else None
+    if slots and slots.keys() != index['entries'].keys():
+        raise ValueError('Incomplete CFPL index. Unpack the original again.')
     changes = {}
     for number,(key,item) in enumerate(index['entries'].items(),1):
         if progress and number % 25 == 0:
@@ -255,7 +323,16 @@ def pack(folder, read_archive, write_archive, progress=None, output_dir=None):
         progress('Writing output...')
     result = source
     count = len(changes)
-    if changes and Path(name).suffix.lower() in DIRECT:
+    if changes and slots:
+        result = bytearray(source)
+        for key, region in slots.items():
+            if key in changes:
+                hpl = changes.pop(key)
+                if (len(hpl) != 1056 or not hpl.startswith(b'HPAL') or
+                        struct.unpack_from('<II', hpl, 8) != (1056, 256)):
+                    raise ValueError(f'{key}: expected a 256-color HPL file.')
+                result[region] = hpl[32:]
+    elif changes and ext in DIRECT:
         result = changes.pop(name)
     elif changes:
         plain = read_archive(source,name)
@@ -270,6 +347,11 @@ def pack(folder, read_archive, write_archive, progress=None, output_dir=None):
                 raise ValueError('The output did not pass verification.')
     if changes:
         raise ValueError('Unmatched files in archive index.')
+    return name, bytes(result), count
+
+
+def pack(folder, read_archive, write_archive, progress=None, output_dir=None):
+    name, result, count = rebuild(folder, read_archive, write_archive, progress)
     out = destination(folder, output_dir)
     write_file(out,result)
     print(f'{count} changed files -> {out}')

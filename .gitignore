@@ -1,6 +1,7 @@
 # Local game files and extracted scripts
 *.pac
 *.pac.*
+*.cfpl
 *.bin
 /char_*/
 /ingame-test*/
@@ -31,3 +32,4 @@ Desktop.ini
 raw/
 png/
 *_files/
+/preview-templates/

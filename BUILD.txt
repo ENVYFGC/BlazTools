@@ -1,15 +1,37 @@
 BlazTools for Windows
 =====================
 
-Double-click BlazTools.exe. The app includes Python and the three game
-databases. The executable is all you need to run it.
+Run BlazTools.exe directly. It includes Python and all three BlazBlue
+command databases.
 
-Drop PAC, HIP, HPL or DDS files to unpack them. Drop whole unpacked folders
+Drop PAC, HIP, HPL, CFPL or DDS files to unpack them. Drop whole unpacked folders
 to pack them. Choose one output folder per batch. Unpack creates one folder
 per file there. Pack writes rebuilt files directly into that location.
 After unpacking a single file, Pack this folder reuses the input and asks
 for an output folder. Ctrl+U and Ctrl+P open the input pickers.
-See README.txt for the folder layout and supported image formats.
+See README.md for the folder layout and supported image formats.
+P4U2 support covers readable FPAC and HIP media. Script text conversion
+is available for BlazBlue only.
+
+Preview templates
+-----------------
+The source kit contains no character artwork. For a standalone build with
+character previews, create preview-templates in the project root before
+building. Copy only the numbered, indexed 1200 x 1000 sheets from the
+cfpl2basepalconverter images folder (00.bmp through 23.bmp, hexadecimal).
+Use 14.png for Amane to retain the partial transparency. PNG takes priority
+over BMP. To include the second layout, run the following from the project root
+with your copy of PalMod data before building.
+
+    python bbpreview.py "C:\path\to\PalMod\img2020.dat"
+
+This extracts the 36 BBCF main sheets into preview-templates\palmod.
+The build includes the entire preview-templates directory when it finds
+00.bmp, 00.png or palmod\00.dat there. Keep unrelated files out. To leave
+artwork external, omit this directory and use Templates in the preview.
+
+PalMod's BBCF character IDs and layout order are documented in
+https://github.com/Preppy/PalMod/blob/master/palmod/Game/Game_BlazBlueCF_S.cpp
 
 Command line
 ------------
@@ -17,18 +39,30 @@ For a noninteractive job, use --cli and wait for the process to finish.
 This mode runs without the desktop prompts. Files unpack beside the source.
 Rebuilt files go into ready_for_game beside the input folder.
 
+    BlazTools.exe --version
+    BlazTools.exe --cli mainmenuv_eng.pac
+    BlazTools.exe --cli mainmenuv_eng
     BlazTools.exe --cli char_rg_img.pac
     BlazTools.exe --cli char_rg_img
     BlazTools.exe --cli char_rg_scr.pac
     BlazTools.exe --cli char_rg_scr
+    BlazTools.exe --cli Jin.cfpl
+    BlazTools.exe --cli Jin.cfpl_files
 
 Use the normal file argument above for a repackable folder. The low-level
 unpack subcommand extracts raw top-level entries only. Run --help for syntax.
 
+Version numbers
+---------------
+Set VERSION in bbversion.py before a release. Run python -B bbversion.py
+to refresh docs/version.svg and the Windows version resource. The build
+also runs this step. Include the updated badge with the source changes.
+The Windows file and product versions add a fourth component of zero.
+
 Build from source
 -----------------
-Extract the entire kit. In the project root with 64-bit Python 3.12
-and Tk installed, run these commands in PowerShell.
+Clone the repository or extract the entire kit. In the project root
+with 64-bit Python 3.12 and Tk installed, run these commands in PowerShell.
 
     python -m pip install Pillow==11.3.0 PyInstaller==6.12.0
     python -m unittest discover -s tests

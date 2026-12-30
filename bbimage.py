@@ -101,19 +101,19 @@ def _layout(blob):
     if len(blob) < 32:
         raise ValueError('Incomplete image header')
     magic, version, length, colors, w, h, encoding, extra = struct.unpack_from('<4s7I', blob)
-    if magic != b'HIP\0' or length != len(blob) or extra > len(blob)-32:
+    if magic != b'HIP\0' or length > len(blob) or extra > length-32:
         raise ValueError('Unrecognized HIP layout')
     if extra >= 16:
         w, h = struct.unpack_from('<2I', blob, 32)
     kind, compression = encoding & 255, (encoding >> 8) & 255
     step = {1: 1, 4: 2, 16: 4}.get(kind)
     start = 32 + extra + 4*colors
-    if not step or (kind == 1 and not 1 <= colors <= 256) or start > len(blob):
+    if not step or (kind == 1 and colors > 256) or start > length:
         raise ValueError('Unsupported HIP color format')
-    return (w,h), start, step, compression, colors
+    return (w,h), start, step, compression, colors, length
 
 
-def decode(blob):
+def decode(blob, external_palette=None):
     Image = _pillow()
     if blob.startswith(b'HPAL'):
         n = struct.unpack_from('<I', blob, 12)[0]
@@ -132,13 +132,18 @@ def decode(blob):
             raise ValueError('Keep native DDS')
         with Image.open(BytesIO(blob), formats=['DDS']) as image:
             return image.convert('RGBA')
-    size, start, step, compression, n = _layout(blob)
-    pixels = _expand(blob[start:], step, _pixels(size), compression)
+    size, start, step, compression, n, length = _layout(blob)
+    pixels = _expand(blob[start:length], step, _pixels(size), compression)
     if step == 4:
         return Image.frombytes('RGBA', size, pixels, 'raw', 'BGRA')
     if step == 2:
         return Image.frombytes('LA', size, pixels)
-    palette = Image.frombytes('RGBA', (n,1), blob[start-4*n:start], 'raw', 'BGRA')
+    if n:
+        colors = blob[start-4*n:start]
+    else:
+        n = 256
+        colors = external_palette or b''.join(bytes((i,i,i,255)) for i in range(n))
+    palette = Image.frombytes('RGBA', (n,1), colors, 'raw', 'BGRA')
     image = Image.frombytes('P', size, pixels)
     if image.getextrema()[1] >= n:
         raise ValueError('Invalid palette index')
@@ -147,11 +152,21 @@ def decode(blob):
     return image
 
 
-def png(blob):
+def indexed_grid(colors):
+    # One PNG index per HPL slot, even when colors repeat.
+    grid = _pillow().frombytes('P', (16,16), bytes(range(256)))
+    grid.putpalette(colors.convert('RGB').tobytes())
+    grid.info['transparency'] = colors.getchannel('A').tobytes()
+    return grid
+
+
+def png(blob, external_palette=None):
     if not blob.startswith((b'HIP\0', b'HPAL', b'DDS ')):
         return None
     try:
-        image = decode(blob)
+        image = decode(blob, external_palette)
+        if blob.startswith(b'HPAL') and image.size == (16,16):
+            image = indexed_grid(image)
     except (IndexError, KeyError, OSError, ValueError, struct.error, NotImplementedError):
         return None
     stream = BytesIO()
@@ -210,9 +225,13 @@ def apply(blob, png_bytes):
             if len(buf.getvalue()) != len(blob):
                 raise ValueError('DDS layout changed. Replace the native DDS instead.')
             return blob[:128] + buf.getvalue()[128:]
-        size, start, step, comp, n = _layout(blob)
+        size, start, step, comp, n, length = _layout(blob)
         header = bytearray(blob[:start])
-        if step == 1:
+        if step == 1 and not n:
+            if edit.mode != 'P':
+                raise ValueError('Keep this sprite indexed. Its colors are stored in a separate HPL.')
+            pixels = edit.tobytes()
+        elif step == 1:
             palette, pixels = _indexed(edit, base, blob[start-4*n:start])
             header[start-4*n:start] = palette
         elif step == 2:
@@ -223,10 +242,10 @@ def apply(blob, png_bytes):
             pixels = rgba.convert('LA').tobytes()
         else:
             pixels = edit.convert('RGBA').tobytes('raw','BGRA')
-    if _expand(blob[start:], step, size[0]*size[1], comp) == pixels:
+    if _expand(blob[start:length], step, size[0]*size[1], comp) == pixels:
         return bytes(header) + blob[start:]
-    payload = _compress(pixels, step, comp, blob[start:])
+    payload = _compress(pixels, step, comp, blob[start:length])
     if _expand(payload, step, size[0]*size[1], comp) != pixels:
         raise ValueError('Image verification failed')
     struct.pack_into('<I', header, 8, start+len(payload))
-    return bytes(header) + payload
+    return bytes(header) + payload + blob[length:]

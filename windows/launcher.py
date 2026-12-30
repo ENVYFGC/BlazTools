@@ -4,19 +4,26 @@ import sys
 
 import bbchar
 import bbmedia
+from bbversion import TITLE
 
-HELP = """BlazTools  |  BlazBlue archives and images  |  CSE, CPE, CF
+HELP = f"""{TITLE}  |  Archives and images  |  CSE, CPE, CF, P4U2
 
 Open BlazTools.exe to choose Unpack or Pack, or drop files and folders on it.
 
+  BlazTools.exe --version
   BlazTools.exe --cli char_rg_scr.pac
   BlazTools.exe --cli char_rg_scr
+  BlazTools.exe --cli Jin.cfpl
+  BlazTools.exe --cli Jin.cfpl_files
   BlazTools.exe unpack <file.pac> [output_folder]
   BlazTools.exe script <script.bin> <commanddb.json> [output.txt]
 """
 
 
 def cli(args):
+    if args == ['--version']:
+        print(TITLE)
+        return 0
     if not args or args[0] in ('--help', '-h', '/?'):
         print(HELP)
         return 0
@@ -33,15 +40,31 @@ def cli(args):
             elif arg.lower().endswith(bbmedia.TYPES):
                 bbchar.cmd_auto(arg)
             else:
-                raise ValueError('Choose a PAC, HIP, HPL, DDS or an unpacked folder.')
+                raise ValueError(bbmedia.INPUT_HINT)
         except Exception as exc:
             print(f'{arg}: {exc}', file=sys.stderr)
             result = 1
     return result
 
 
+def redirected_output(handle_id):
+    # Windowed builds can inherit a pipe or file even when sys.stdout is None.
+    import _winapi
+    import msvcrt
+    try:
+        handle = _winapi.GetStdHandle(handle_id)
+        if handle and _winapi.GetFileType(handle) in (_winapi.FILE_TYPE_PIPE, _winapi.FILE_TYPE_DISK):
+            fd = msvcrt.open_osfhandle(handle, os.O_WRONLY | os.O_BINARY)
+            return os.fdopen(fd, 'w', encoding='utf-8', line_buffering=True)
+    except OSError:
+        return None
+
+
 def main(args):
-    if args and args[0] in ('--cli', 'unpack', 'script', '--help', '-h', '/?'):
+    if args and args[0] in ('--version', '--cli', 'unpack', 'script', '--help', '-h', '/?'):
+        if sys.platform == 'win32':
+            sys.stdout = sys.stdout or redirected_output(-11)
+            sys.stderr = sys.stderr or redirected_output(-12)
         if sys.stdout is None or sys.stderr is None:
             attached = ct.windll.kernel32.AttachConsole(-1)
             stream = 'CONOUT$' if attached else os.devnull
